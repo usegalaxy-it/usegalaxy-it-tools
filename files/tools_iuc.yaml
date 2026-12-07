@@ -6494,10 +6494,6 @@ tools:
     owner: devteam
     tool_panel_section_label: SAM/BAM
 
-  - name: sam_merge
-    owner: devteam
-    tool_panel_section_label: SAM/BAM
-
   - name: sam_pileup
     owner: devteam
     tool_panel_section_label: SAM/BAM

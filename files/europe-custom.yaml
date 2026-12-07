@@ -1219,9 +1219,6 @@ tools:
   - name: bamtools_filter
     owner: devteam
     tool_panel_section_label: 'SAM/BAM'
-  - name: sam_merge
-    owner: devteam
-    tool_panel_section_label: 'SAM/BAM'
   - name: bamhash
     owner: bgruening
     tool_panel_section_label: 'SAM/BAM'
