@@ -10152,12 +10152,6 @@ tools:
   - 75557c0908a9
   - 8c737b8ddc45
   tool_panel_section_label: SAM/BAM
-- name: sam_merge
-  owner: devteam
-  revisions:
-  - 1977f1637890
-  - a7a49d31c5cf
-  tool_panel_section_label: SAM/BAM
 - name: sam_pileup
   owner: devteam
   revisions:

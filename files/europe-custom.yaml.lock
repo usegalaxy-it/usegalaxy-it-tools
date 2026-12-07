@@ -2300,11 +2300,6 @@ tools:
   - 47db0f26ca31
   - cb20f99fd45b
   tool_panel_section_label: SAM/BAM
-- name: sam_merge
-  owner: devteam
-  revisions:
-  - 1977f1637890
-  tool_panel_section_label: SAM/BAM
 - name: bamhash
   owner: bgruening
   revisions:
