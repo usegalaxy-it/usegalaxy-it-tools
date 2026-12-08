@@ -49,6 +49,7 @@ tools:
   - 4990e6f1348f
   - 65b93b623c77
   - dbf9c561ef29
+  - ff33957bf802
   tool_panel_section_label: FASTA/FASTQ
 - name: seqkit_stats
   owner: iuc
