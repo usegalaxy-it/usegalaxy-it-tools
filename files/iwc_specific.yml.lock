@@ -50,6 +50,7 @@ tools:
   - 65b93b623c77
   - dbf9c561ef29
   - ff33957bf802
+  - bca43867b6f4
   tool_panel_section_label: FASTA/FASTQ
 - name: seqkit_stats
   owner: iuc
@@ -110,6 +111,7 @@ tools:
   - 94b6bea727ae
   - 9a913cdee30e
   - fac2260bc88a
+  - ca7fced90f71
   tool_panel_section_label: Quality Control
 - name: samtools_stats
   owner: devteam
@@ -175,3 +177,13 @@ tools:
   - 8b20bc80ebf4
   - c092052ed673
   tool_panel_section_label: Virology
+- name: biom_convert
+  owner: iuc
+  revisions:
+  - 081cc9a9a738
+  tool_panel_section_label: Convert Formats
+- name: trimmomatic
+  owner: pjbriggs
+  revisions:
+  - 835d5ebf270d
+  tool_panel_section_label: FASTA/FASTQ

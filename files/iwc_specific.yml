@@ -95,3 +95,9 @@ tools:
   - name: ivar_trim
     owner: iuc
     tool_panel_section_label: Virology
+  - name: biom_convert
+    owner: iuc
+    tool_panel_section_label: Convert Formats
+  - name: trimmomatic
+    owner: pjbriggs
+    tool_panel_section_label: FASTA/FASTQ
