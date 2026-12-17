@@ -178,11 +178,6 @@ tools:
   - 844fcd42ec7c
   - c1aca37cb1fc
   tool_panel_section_label: Metagenomic Analysis
-- name: interproscan5
-  owner: bgruening
-  revisions:
-  - e32f2ea6a139
-  tool_panel_section_label: Annotation
 - name: combine_metaphlan2_humann2
   owner: bebatut
   revisions:

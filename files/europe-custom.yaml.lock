@@ -139,11 +139,6 @@ tools:
   - 8848455c0270
   - f8054ea1c365
   tool_panel_section_label: Get Data
-- name: ega_download_streamer
-  owner: yhoogstrate
-  revisions:
-  - 3e2cccf08053
-  tool_panel_section_label: Get Data
 - name: dorina
   owner: rnateam
   revisions:
@@ -178,7 +173,6 @@ tools:
 - name: split_file_on_column
   owner: bgruening
   revisions:
-  - b60f2452580e
   - ff2a81aa3f08
   tool_panel_section_label: Text Manipulation
 - name: merge_cols
@@ -285,11 +279,6 @@ tools:
   revisions:
   - 7ce75adb93be
   tool_panel_section_label: Text Manipulation
-- name: dna_filtering
-  owner: devteam
-  revisions:
-  - 549d2cb4c6f2
-  tool_panel_section_label: Text Manipulation
 - name: column_arrange_by_header
   owner: bgruening
   revisions:
@@ -319,7 +308,6 @@ tools:
   revisions:
   - 3ddd99c7efee
   - 4b00d89e8690
-  - 9c8536c7ed42
   - dfde09461b1e
   tool_panel_section_label: Join, Subtract and Group
 - name: subtract
@@ -362,7 +350,6 @@ tools:
   owner: bgruening
   revisions:
   - 0a73ffe34e7d
-  - 3799012ce2ff
   tool_panel_section_label: Convert Formats
 - name: gffread
   owner: devteam
@@ -440,11 +427,6 @@ tools:
   - 0a3e3133b09d
   - 9c5ff4695c97
   tool_panel_section_label: Operate on Genomic Intervals
-- name: numeric_clustering
-  owner: bgruening
-  revisions:
-  - a3fd214e7555
-  tool_panel_section_label: Statistics
 - name: t_test_two_samples
   owner: devteam
   revisions:
@@ -461,11 +443,6 @@ tools:
   revisions:
   - 08affc5d2aef
   tool_panel_section_label: Statistics
-- name: mine
-  owner: devteam
-  revisions:
-  - 5e2c89443c44
-  tool_panel_section_label: Statistics
 - name: lda_analysis
   owner: devteam
   revisions:
@@ -481,11 +458,6 @@ tools:
   revisions:
   - 188392a0d0a8
   - fabda887a71f
-  tool_panel_section_label: Statistics
-- name: correlation
-  owner: devteam
-  revisions:
-  - 24e01abf9e34
   tool_panel_section_label: Statistics
 - name: fasta_nucleotide_color_plot
   owner: iuc
@@ -513,11 +485,6 @@ tools:
   revisions:
   - d9f3d4779507
   tool_panel_section_label: Graph/Display Data
-- name: karyotype_plot
-  owner: guru-ananda
-  revisions:
-  - d810aa84ee6a
-  tool_panel_section_label: Graph/Display Data
 - name: ucsc_custom_track
   owner: devteam
   revisions:
@@ -532,7 +499,6 @@ tools:
 - name: histogram
   owner: devteam
   revisions:
-  - cdb9e89e2970
   - d0b9dd19e919
   tool_panel_section_label: Graph/Display Data
 - name: gmaj
@@ -581,16 +547,6 @@ tools:
   revisions:
   - 586c1f0e1515
   tool_panel_section_label: Regional Variation
-- name: best_regression_subsets
-  owner: devteam
-  revisions:
-  - 4f33ec73e445
-  tool_panel_section_label: Statistics
-- name: principal_component_analysis
-  owner: devteam
-  revisions:
-  - f568051cdf2e
-  tool_panel_section_label: Statistics
 - name: kernel_principal_component_analysis
   owner: devteam
   revisions:
@@ -643,12 +599,6 @@ tools:
   - 0a507f4bd19a
   - d71e007323d4
   tool_panel_section_label: Multiple Alignments
-- name: hammock
-  owner: hammock
-  revisions:
-  - 4db310b7e37c
-  - afddbcbc8ee8
-  tool_panel_section_label: Multiple Alignments
 - name: compalignp
   owner: rnateam
   revisions:
@@ -679,14 +629,12 @@ tools:
   revisions:
   - 0148e5cf20b2
   - 9e3206d6c148
-  - d6b92ca3a9a1
   tool_panel_section_label: Metagenomic Analysis
 - name: vegan_rarefaction
   owner: iuc
   revisions:
   - 2e07478654b3
   - af1211ed6c8e
-  - dd2705a31239
   tool_panel_section_label: Metagenomic Analysis
 - name: vsearch
   owner: iuc
@@ -1122,11 +1070,6 @@ tools:
   - aa1ac2f7a688
   - c6ba8470ed01
   tool_panel_section_label: Assembly
-- name: sopra
-  owner: crs4
-  revisions:
-  - 87ffe493b6c1
-  tool_panel_section_label: Assembly
 - name: ssake
   owner: crs4
   revisions:
@@ -1264,11 +1207,6 @@ tools:
   - 8f1c3df4dd49
   - d2bc35f3d1c5
   tool_panel_section_label: RNA Analysis
-- name: vienna_rna
-  owner: rnateam
-  revisions:
-  - 04c56f5b0907
-  tool_panel_section_label: RNA Analysis
 - name: remurna
   owner: rnateam
   revisions:
@@ -1322,11 +1260,6 @@ tools:
   revisions:
   - 6e5c95760ab1
   - 8332c892bd72
-  tool_panel_section_label: RNA Analysis
-- name: kinwalker
-  owner: rnateam
-  revisions:
-  - cb66f1d643e4
   tool_panel_section_label: RNA Analysis
 - name: antarna
   owner: rnateam
@@ -1427,16 +1360,9 @@ tools:
   - 6a17e1229b9f
   - d0faf81ccc99
   tool_panel_section_label: RNA Analysis
-- name: mirdeep2_quantifier
-  owner: rnateam
-  revisions:
-  - 40dc77f3730c
-  - d5ea61ff12eb
-  tool_panel_section_label: RNA Analysis
 - name: mirdeep2_mapper
   owner: rnateam
   revisions:
-  - ab8cd78709e1
   - dbbe92348c7a
   tool_panel_section_label: RNA Analysis
 - name: rseqc
@@ -1542,16 +1468,6 @@ tools:
   revisions:
   - 5fca46616675
   tool_panel_section_label: Phenotype Association
-- name: snpfreq
-  owner: devteam
-  revisions:
-  - 5c3ac057608b
-  tool_panel_section_label: Phenotype Association
-- name: hgv_hilbertvis
-  owner: devteam
-  revisions:
-  - e1a9ad05dced
-  tool_panel_section_label: Phenotype Association
 - name: hgv_fundo
   owner: devteam
   revisions:
@@ -1618,22 +1534,11 @@ tools:
   revisions:
   - bf6976462251
   tool_panel_section_label: Annotation
-- name: hammock
-  owner: hammock
-  revisions:
-  - 4db310b7e37c
-  - afddbcbc8ee8
-  tool_panel_section_label: Multiple Alignments
 - name: segmentation_fold
   owner: yhoogstrate
   revisions:
   - 4d16cf9414cf
   - b7cf9b172cfe
-  tool_panel_section_label: Annotation
-- name: dotknot
-  owner: bgruening
-  revisions:
-  - 42d20ff5da1b
   tool_panel_section_label: Annotation
 - name: transtermhp
   owner: iuc
@@ -1641,12 +1546,6 @@ tools:
   - 1d8ad7599f02
   - 42b38f6d9f68
   - 92390a2cbb12
-  tool_panel_section_label: Annotation
-- name: blast2go
-  owner: peterjc
-  revisions:
-  - 8664c4c94764
-  - e23b621eb7bb
   tool_panel_section_label: Annotation
 - name: hmmer3
   owner: iuc
@@ -1698,7 +1597,6 @@ tools:
   owner: peterjc
   revisions:
   - 7de64c8b258d
-  - e1996f0f4e85
   tool_panel_section_label: Annotation
 - name: trna_prediction
   owner: bgruening
@@ -1722,11 +1620,6 @@ tools:
   revisions:
   - fbb6510186df
   tool_panel_section_label: Annotation
-- name: interproscan5
-  owner: bgruening
-  revisions:
-  - e32f2ea6a139
-  tool_panel_section_label: Annotation
 - name: dgidb_annotator
   owner: devteam
   revisions:
@@ -1736,7 +1629,6 @@ tools:
   owner: peterjc
   revisions:
   - 7de64c8b258d
-  - e1996f0f4e85
   tool_panel_section_label: Annotation
 - name: dgidb_annotator
   owner: devteam
@@ -1766,11 +1658,6 @@ tools:
   revisions:
   - c7a363d7ab26
   tool_panel_section_label: Proteomics
-- name: decoyfasta
-  owner: galaxyp
-  revisions:
-  - c15d72720643
-  tool_panel_section_label: Proteomics
 - name: autodock_vina_prepare_ligand
   owner: bgruening
   revisions:
@@ -1795,11 +1682,6 @@ tools:
   - 473a07404e83
   - 8d2b075966d6
   tool_panel_section_label: ChemicalToolBox
-- name: ctb_machine_learning
-  owner: bgruening
-  revisions:
-  - fe542273784f
-  tool_panel_section_label: ChemicalToolBox
 - name: chemical_data_sources
   owner: bgruening
   revisions:
@@ -1813,7 +1695,6 @@ tools:
 - name: confab
   owner: bgruening
   revisions:
-  - 039ef13e3676
   - 1c82b51f7939
   tool_panel_section_label: ChemicalToolBox
 - name: simsearch

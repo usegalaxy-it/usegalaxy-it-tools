@@ -24,3 +24,6 @@ for i in "${FILES[@]}"; do
   echo "Linting ${i}..."
   pykwalify -d "$i" -s "$SCHEMA"
 done
+
+echo "Checking the excluded revisions (excluded_revisions.yaml)..."
+python3 "$REPO_DIR/scripts/apply_exclusions.py" --check

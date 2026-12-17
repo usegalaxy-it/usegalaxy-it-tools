@@ -96,9 +96,6 @@ tools:
     owner: iuc
     tool_panel_section_label: Get Data
 
-  - name: ega_download_streamer
-    owner: yhoogstrate
-    tool_panel_section_label: Get Data
   - name: dorina
     owner: rnateam
     tool_panel_section_label: Get Data
@@ -170,9 +167,6 @@ tools:
     tool_panel_section_label: Text Manipulation
   - name: unique
     owner: bgruening
-    tool_panel_section_label: Text Manipulation
-  - name: dna_filtering
-    owner: devteam
     tool_panel_section_label: Text Manipulation
   - name: column_arrange_by_header
     owner: bgruening
@@ -255,9 +249,6 @@ tools:
   - name: basecoverage
     owner: devteam
     tool_panel_section_label: Operate on Genomic Intervals
-  - name: numeric_clustering
-    owner: bgruening
-    tool_panel_section_label: Statistics
   - name: t_test_two_samples
     owner: devteam
     tool_panel_section_label: Statistics
@@ -267,9 +258,6 @@ tools:
   - name: plot_from_lda
     owner: devteam
     tool_panel_section_label: Statistics
-  - name: mine
-    owner: devteam
-    tool_panel_section_label: Statistics
   - name: lda_analysis
     owner: devteam
     tool_panel_section_label: Statistics
@@ -277,9 +265,6 @@ tools:
     owner: devteam
     tool_panel_section_label: Statistics
   - name: count_gff_features
-    owner: devteam
-    tool_panel_section_label: Statistics
-  - name: correlation
     owner: devteam
     tool_panel_section_label: Statistics
   - name: fasta_nucleotide_color_plot
@@ -293,9 +278,6 @@ tools:
     tool_panel_section_label: Graph/Display Data
   - name: mummer
     owner: peterjc
-    tool_panel_section_label: Graph/Display Data
-  - name: karyotype_plot
-    owner: guru-ananda
     tool_panel_section_label: Graph/Display Data
   - name: ucsc_custom_track
     owner: devteam
@@ -333,12 +315,6 @@ tools:
   - name: categorize_elements_satisfying_criteria
     owner: devteam
     tool_panel_section_label: Regional Variation
-  - name: best_regression_subsets
-    owner: devteam
-    tool_panel_section_label: Statistics
-  - name: principal_component_analysis
-    owner: devteam
-    tool_panel_section_label: Statistics
   - name: kernel_principal_component_analysis
     owner: devteam
     tool_panel_section_label: Statistics
@@ -365,9 +341,6 @@ tools:
     tool_panel_section_label: Multiple Alignments
   - name: mafft
     owner: rnateam
-    tool_panel_section_label: Multiple Alignments
-  - name: hammock
-    owner: hammock
     tool_panel_section_label: Multiple Alignments
   - name: compalignp
     owner: rnateam
@@ -602,9 +575,6 @@ tools:
     tool_panel_section_label: 'Assembly'
 
 
-  - name: sopra
-    owner: crs4
-    tool_panel_section_label: 'Assembly'
   - name: ssake
     owner: crs4
     tool_panel_section_label: 'Assembly'
@@ -682,10 +652,6 @@ tools:
     owner: iuc
     tool_panel_section_label: 'RNA Analysis'
 
-  - name: vienna_rna
-    owner: rnateam
-    tool_panel_section_label: 'RNA Analysis'
-
   - name: remurna
     owner: rnateam
     tool_panel_section_label: 'RNA Analysis'
@@ -717,9 +683,6 @@ tools:
     tool_panel_section_label: 'RNA Analysis'
   - name: htseq_count
     owner: lparsons
-    tool_panel_section_label: 'RNA Analysis'
-  - name: kinwalker
-    owner: rnateam
     tool_panel_section_label: 'RNA Analysis'
   - name: antarna
     owner: rnateam
@@ -770,9 +733,6 @@ tools:
     owner: devteam
     tool_panel_section_label: 'RNA Analysis'
   - name: mirdeep2
-    owner: rnateam
-    tool_panel_section_label: 'RNA Analysis'
-  - name: mirdeep2_quantifier
     owner: rnateam
     tool_panel_section_label: 'RNA Analysis'
   - name: mirdeep2_mapper
@@ -832,12 +792,6 @@ tools:
   - name: vcf2pgsnp
     owner: devteam
     tool_panel_section_label: Phenotype Association
-  - name: snpfreq
-    owner: devteam
-    tool_panel_section_label: Phenotype Association
-  - name: hgv_hilbertvis
-    owner: devteam
-    tool_panel_section_label: Phenotype Association
   - name: hgv_fundo
     owner: devteam
     tool_panel_section_label: Phenotype Association
@@ -871,20 +825,11 @@ tools:
   - name: miranda
     owner: tgac
     tool_panel_section_label: Annotation
-  - name: hammock
-    owner: hammock
-    tool_panel_section_label: Multiple Alignments
   - name: segmentation_fold
     owner: yhoogstrate
     tool_panel_section_label: Annotation
-  - name: dotknot
-    owner: bgruening
-    tool_panel_section_label: Annotation
   - name: transtermhp
     owner: iuc
-    tool_panel_section_label: Annotation
-  - name: blast2go
-    owner: peterjc
     tool_panel_section_label: Annotation
   - name: hmmer3
     owner: iuc
@@ -922,9 +867,6 @@ tools:
   - name: snpeff_cds_report
     owner: jjohnson
     tool_panel_section_label: Annotation
-  - name: interproscan5
-    owner: bgruening
-    tool_panel_section_label: Annotation
   - name: dgidb_annotator
     owner: devteam
     tool_panel_section_label: Annotation
@@ -946,9 +888,6 @@ tools:
   - name: protease_prediction
     owner: bgruening
     tool_panel_section_label: Proteomics
-  - name: decoyfasta
-    owner: galaxyp
-    tool_panel_section_label: Proteomics
   - name: autodock_vina_prepare_ligand
     owner: bgruening
     tool_panel_section_label: ChemicalToolBox
@@ -959,9 +898,6 @@ tools:
     owner: bgruening
     tool_panel_section_label: ChemicalToolBox
   - name: openmg
-    owner: bgruening
-    tool_panel_section_label: ChemicalToolBox
-  - name: ctb_machine_learning
     owner: bgruening
     tool_panel_section_label: ChemicalToolBox
   - name: chemical_data_sources

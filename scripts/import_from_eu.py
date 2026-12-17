@@ -408,10 +408,60 @@ def import_new(eu, files_dir, dry_run, ref):
     return result
 
 
+def load_exclusions():
+    """(name, owner) -> revisions of excluded_revisions.yaml (see scripts/apply_exclusions.py)."""
+    path = os.path.join(REPO_DIR, "excluded_revisions.yaml")
+    if not os.path.isfile(path):
+        return {}
+    with open(path) as fh:
+        doc = yaml.load(fh, Loader=Loader) or {}
+    out = {}
+    for e in doc.get("tools") or []:
+        out.setdefault((e["name"], e["owner"]), set()).update(e["revisions"])
+    return out
+
+
+def eu_locked_revisions(eu):
+    """(name, owner) -> revisions in the EU lockfile of this yaml ({} if there is none)."""
+    lock = eu.path + ".lock"
+    if not os.path.isfile(lock):
+        return {}
+    with open(lock) as fh:
+        doc = yaml.load(fh, Loader=Loader) or {}
+    out = {}
+    for t in doc.get("tools") or []:
+        out.setdefault((t["name"], t["owner"]), set()).update(t.get("revisions") or [])
+    return out
+
+
+def drop_excluded(eu, added, excluded):
+    """Keys of 'added' that would only bring back excluded revisions are not proposed.
+
+    A repository is skipped when all its revisions in the EU lockfile are excluded (or EU has no
+    lockfile for it): a newer revision, not in the list, is proposed as usual."""
+    if not excluded:
+        return added
+    eu_revs = eu_locked_revisions(eu)
+    keep, skipped = [], []
+    for k in added:
+        revs = eu_revs.get(k)
+        if k in excluded and (not revs or revs <= excluded[k]):
+            skipped.append(k)
+        else:
+            keep.append(k)
+    if skipped:
+        print("  excluded (excluded_revisions.yaml), not proposed: "
+              + ", ".join("%s/%s" % (o, n) for n, o in sorted(skipped)))
+    return keep
+
+
 def integrate(eu, it, args):
     if it.tools_line is None:
         raise FileError("%s in files/ has no block-style 'tools:' list: edit it by hand" % it.name)
     added, removed, changed = diff(eu, it)
+    all_added = added
+    added = drop_excluded(eu, added, load_exclusions())
+    skipped = set(all_added) - set(added)  # stay different from EU: the check below expects them
     print(
         "\n== %s: %d new in EU, %d changed in EU, %d only in files/ =="
         % (eu.name, len(added), len(changed), len(removed))
@@ -455,7 +505,7 @@ def integrate(eu, it, args):
     new_text = "\n".join(new_lines) + "\n"
     verify(
         new_text, it, eu,
-        [set(added) - set(sel_add), set(removed) - set(sel_rm), set(changed) - set(sel_chg)],
+        [(set(added) - set(sel_add)) | skipped, set(removed) - set(sel_rm), set(changed) - set(sel_chg)],
     )
     with open(it.path, "w") as fh:
         fh.write(new_text)

@@ -15,6 +15,9 @@ Documentation available [here](https://usegalaxy-it.github.io/documentation/tool
 | `scripts/lint_all.sh` | Validates the yaml files of `files/` with the EU schema |
 | `scripts/install_all.sh` | Installs the lockfiles of `files/` on the Galaxy server with `shed-tools` |
 | `trim-revisions/` | `trim_revisions.py` and the reports of the trimmed lockfiles |
+| `excluded_revisions.yaml` | Tool revisions that must not be installed (see [section 3](#3-excluded-revisions)) |
+| `scripts/apply_exclusions.py` | Removes the excluded revisions from `files/` (run by `sync_all.sh`, checked by `lint_all.sh`) |
+| `scripts/uninstall_excluded.py` | Uninstalls the excluded revisions from Galaxy (dry run by default) |
 
 ### Requirements
 
@@ -210,3 +213,32 @@ python3 trim-revisions/trim_revisions.py files/asaim.yaml.lock \
   are uninstalled in a separate step.
 - **Workflows with old versions.** On new installations the removed revisions will not be there, so workflows pinned to
   an old version of a tool might not find it.
+
+---
+
+## 3. Excluded revisions
+
+Some repositories listed by usegalaxy.eu cannot run on usegalaxy.it: the Conda environment cannot be built and there
+is no container for them. `excluded_revisions.yaml` lists their revisions, with the reason. They are kept out of
+`files/` at every step of the monthly alignment:
+
+- `scripts/import_from_eu.py` does not propose to add a repository whose revisions in the EU lockfile are all
+  excluded (it prints them as `excluded ..., not proposed`). A newer revision, not in the list, is proposed as usual.
+- `scripts/sync_all.sh` ends with `scripts/apply_exclusions.py`: `fix-lockfile.py` and `update-tool.py` may add an
+  excluded revision back, and this step removes it again. An entry left without revisions is removed from the lockfile
+  and from its yaml.
+- `scripts/lint_all.sh` fails if an excluded revision is still in `files/`.
+
+### 3.1 Exclude a revision
+
+1. Add it to `excluded_revisions.yaml` (`name`, `owner`, `revisions`, `reason`).
+2. `scripts/apply_exclusions.py` and review `git diff files/`.
+3. Uninstall it from Galaxy (removing it from `files/` does not uninstall it, see 2.3):
+
+```bash
+GALAXY_API_KEY=... scripts/uninstall_excluded.py --galaxy https://usegalaxy.it          # dry run
+GALAXY_API_KEY=... scripts/uninstall_excluded.py --galaxy https://usegalaxy.it --apply  # uninstall
+```
+
+To allow a revision again, remove it from `excluded_revisions.yaml`.
+

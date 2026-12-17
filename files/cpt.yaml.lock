@@ -77,11 +77,6 @@ tools:
   revisions:
   - 2654bcd9b14d
   tool_panel_section_label: Annotation
-- name: cpt_intersect_adjacent
-  owner: cpt
-  revisions:
-  - 7e393668b4b9
-  tool_panel_section_label: Annotation
 - name: cpt_related_genomes_nuc
   owner: cpt
   revisions:

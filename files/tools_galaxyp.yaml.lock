@@ -279,11 +279,6 @@ tools:
   - 58f9cf0de6d4
   - a26f5807eb85
   tool_panel_section_label: Proteomics
-- name: decoyfasta
-  owner: galaxyp
-  revisions:
-  - c15d72720643
-  tool_panel_section_label: Proteomics
 - name: blastxml_to_tabular_selectable
   owner: galaxyp
   revisions:

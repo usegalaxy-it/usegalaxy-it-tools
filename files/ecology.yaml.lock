@@ -204,11 +204,6 @@ tools:
   revisions:
   - 4b00d89e8690
   tool_panel_section_label: Join, Subtract and Group
-- name: numeric_clustering
-  owner: bgruening
-  revisions:
-  - a3fd214e7555
-  tool_panel_section_label: Statistics
 - name: text_processing
   owner: bgruening
   revisions:
@@ -331,11 +326,6 @@ tools:
   revisions:
   - 9c5ff4695c97
   tool_panel_section_label: Operate on Genomic Intervals
-- name: dna_filtering
-  owner: devteam
-  revisions:
-  - 549d2cb4c6f2
-  tool_panel_section_label: Text Manipulation
 - name: column_order_header_sort
   owner: iuc
   revisions:
@@ -422,11 +412,6 @@ tools:
   revisions:
   - 08affc5d2aef
   tool_panel_section_label: Statistics
-- name: mine
-  owner: devteam
-  revisions:
-  - 5e2c89443c44
-  tool_panel_section_label: Statistics
 - name: lda_analysis
   owner: devteam
   revisions:
@@ -441,11 +426,6 @@ tools:
   owner: devteam
   revisions:
   - 188392a0d0a8
-  tool_panel_section_label: Statistics
-- name: correlation
-  owner: devteam
-  revisions:
-  - 24e01abf9e34
   tool_panel_section_label: Statistics
 - name: divand_full_analysis
   owner: ecology
@@ -521,7 +501,6 @@ tools:
   owner: devteam
   revisions:
   - 6f134426c2b0
-  - cdb9e89e2970
   - d0b9dd19e919
   tool_panel_section_label: Graph/Display Data
 - name: gmaj
@@ -593,16 +572,6 @@ tools:
   revisions:
   - 53cfe6f313b3
   tool_panel_section_label: Graph/Display Data
-- name: best_regression_subsets
-  owner: devteam
-  revisions:
-  - 4f33ec73e445
-  tool_panel_section_label: Statistics
-- name: principal_component_analysis
-  owner: devteam
-  revisions:
-  - f568051cdf2e
-  tool_panel_section_label: Statistics
 - name: kernel_principal_component_analysis
   owner: devteam
   revisions:
@@ -1540,16 +1509,7 @@ tools:
 - name: cmems_download_ic_bc
   owner: ecology
   revisions:
-  - 55f6cbefb95c
-  - 5ce6d84e7566
   - afaab6d4180c
-  tool_panel_section_label: GIS Data Handling
-- name: ccds_download_era5_af
-  owner: ecology
-  revisions:
-  - 678b94ad35f1
-  - 790cc323a428
-  - f1c56cc73adb
   tool_panel_section_label: GIS Data Handling
 - name: xarray_import_data
   owner: ecology

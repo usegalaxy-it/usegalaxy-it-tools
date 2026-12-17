@@ -3903,7 +3903,6 @@ tools:
   owner: devteam
   revisions:
   - 6f134426c2b0
-  - cdb9e89e2970
   - d0b9dd19e919
   tool_panel_section_label: Graph/Display Data
 - name: intervene
@@ -3974,7 +3973,6 @@ tools:
 - name: scatterplot
   owner: devteam
   revisions:
-  - d243056b22ed
   - efda9a4a50e7
   tool_panel_section_label: Graph/Display Data
 - name: simpleweather
@@ -4473,7 +4471,6 @@ tools:
   revisions:
   - 3ddd99c7efee
   - 4b00d89e8690
-  - 9c8536c7ed42
   - dfde09461b1e
   tool_panel_section_label: Join, Subtract and Group
 - name: subtract
@@ -5890,7 +5887,6 @@ tools:
 - name: kraken2tax
   owner: devteam
   revisions:
-  - 065938419efe
   - 50bd98b3ae5a
   - f03c7ba8d8bc
   tool_panel_section_label: Metagenomic Analysis
@@ -6394,14 +6390,12 @@ tools:
   revisions:
   - 0148e5cf20b2
   - 9e3206d6c148
-  - d6b92ca3a9a1
   tool_panel_section_label: Metagenomic Analysis
 - name: vegan_rarefaction
   owner: iuc
   revisions:
   - 2e07478654b3
   - af1211ed6c8e
-  - dd2705a31239
   tool_panel_section_label: Metagenomic Analysis
 - name: virannot_blast2tsv
   owner: iuc
@@ -7367,7 +7361,6 @@ tools:
   - 5b097fde95dd
   - baa38def0230
   - d6694932c5e0
-  - f8aad74cc8c1
   tool_panel_section_label: Multiple Alignments
 - name: gecko
   owner: iuc
@@ -8340,11 +8333,6 @@ tools:
   revisions:
   - 6183de71c59e
   tool_panel_section_label: Other Tools
-- name: data_source_iris_tcga
-  owner: iuc
-  revisions:
-  - 588beeb9f0d3
-  tool_panel_section_label: Other Tools
 - name: pcdl_get_anndata
   owner: iuc
   revisions:
@@ -8575,16 +8563,6 @@ tools:
   owner: devteam
   revisions:
   - ca3fcd18dc3e
-  tool_panel_section_label: Phenotype Association
-- name: hgv_hilbertvis
-  owner: devteam
-  revisions:
-  - e1a9ad05dced
-  tool_panel_section_label: Phenotype Association
-- name: snpfreq
-  owner: devteam
-  revisions:
-  - 5c3ac057608b
   tool_panel_section_label: Phenotype Association
 - name: vcf2pgsnp
   owner: devteam
@@ -10883,12 +10861,6 @@ tools:
   - 5bd0e9b7addf
   - 6d832bf56558
   tool_panel_section_label: Single-cell
-- name: best_regression_subsets
-  owner: devteam
-  revisions:
-  - 4f33ec73e445
-  - e769cde223a5
-  tool_panel_section_label: Statistics
 - name: canonical_correlation_analysis
   owner: devteam
   revisions:
@@ -10900,11 +10872,6 @@ tools:
   - 10abfe22d9c6
   - c0b01c55a0e0
   - f8ee933de3ca
-  tool_panel_section_label: Statistics
-- name: correlation
-  owner: devteam
-  revisions:
-  - 24e01abf9e34
   tool_panel_section_label: Statistics
 - name: count_gff_features
   owner: devteam
@@ -10977,20 +10944,10 @@ tools:
   revisions:
   - f0b6217f4a0c
   tool_panel_section_label: Statistics
-- name: mine
-  owner: devteam
-  revisions:
-  - 5e2c89443c44
-  tool_panel_section_label: Statistics
 - name: plot_from_lda
   owner: devteam
   revisions:
   - 08affc5d2aef
-  tool_panel_section_label: Statistics
-- name: principal_component_analysis
-  owner: devteam
-  revisions:
-  - f568051cdf2e
   tool_panel_section_label: Statistics
 - name: rgcca
   owner: iuc
@@ -11047,11 +11004,6 @@ tools:
   - 1e864693a1c0
   - bc9c66c1e9c9
   - e3363e087468
-  tool_panel_section_label: Text Manipulation
-- name: dna_filtering
-  owner: devteam
-  revisions:
-  - 549d2cb4c6f2
   tool_panel_section_label: Text Manipulation
 - name: filter_tabular
   owner: iuc
@@ -12036,11 +11988,6 @@ tools:
   revisions:
   - 64a2c5a3acf9
   - 6d8d39732b41
-  tool_panel_section_label: Variant Calling
-- name: mixcr_analyze
-  owner: iuc
-  revisions:
-  - d38cfb922f95
   tool_panel_section_label: Variant Calling
 - name: ococo
   owner: iuc
