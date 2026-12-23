@@ -466,11 +466,6 @@ tools:
   revisions:
   - f6eb53a200df
   reason: "Hidden on usegalaxy.eu: prepare_ligand 0.1.0"
-- name: diffbind
-  owner: bgruening
-  revisions:
-  - 35da05f22058
-  reason: "Hidden on usegalaxy.eu: diffbind 3.12.0+galaxy0"
 - name: natural_product_likeness
   owner: bgruening
   revisions:
