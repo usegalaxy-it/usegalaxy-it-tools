@@ -923,9 +923,6 @@ tools:
   - name: filter_bed_on_splice_junctions
     owner: jjohnson
     tool_panel_section_label: Operate on Genomic Intervals
-  - name: diffbind
-    owner: bgruening
-    tool_panel_section_label: Peak Calling
   - name: picard
     owner: devteam
     tool_panel_section_label: Picard

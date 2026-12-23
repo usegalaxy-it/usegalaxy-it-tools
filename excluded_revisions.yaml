@@ -466,6 +466,11 @@ tools:
   revisions:
   - f6eb53a200df
   reason: "Hidden on usegalaxy.eu: prepare_ligand 0.1.0"
+- name: diffbind
+  owner: bgruening
+  revisions:
+  - 69138bfd8644
+  reason: "Old version (diffbind 2.2.0), superseded by 3.12.0+galaxy0 (tools_iuc); not used by IWC. Left over in the EU europe-custom lockfile after diffbind moved to tools_iuc"
 - name: natural_product_likeness
   owner: bgruening
   revisions:
