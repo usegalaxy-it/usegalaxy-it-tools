@@ -99,8 +99,10 @@ def main():
         if not args.apply:
             continue
         try:
+            # Galaxy finds the repository by its current changeset_revision: for a repository updated
+            # after the installation it differs from installed_changeset_revision (HTTP 400 with that one)
             gi.toolshed.uninstall_repository_revision(
-                name, owner, repo["installed_changeset_revision"],
+                name, owner, repo.get("changeset_revision") or repo["installed_changeset_revision"],
                 tool_shed_url="https://" + repo["tool_shed"] if repo.get("tool_shed") else TOOL_SHED,
                 remove_from_disk=True,
             )
