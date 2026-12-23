@@ -100,11 +100,6 @@ tools:
   - a470b376503d
   - a9d4f71dbfb0
   tool_panel_section_label: Mapping
-- name: hmmer3
-  owner: iuc
-  revisions:
-  - b5066aa77fea
-  tool_panel_section_label: Annotation
 - name: vsearch
   owner: iuc
   revisions:

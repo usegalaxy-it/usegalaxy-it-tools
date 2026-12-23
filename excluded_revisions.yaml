@@ -38,6 +38,21 @@ skip_files:
 # them, apply_exclusions.py removes them from files/, lint_all.sh fails if one is there).
 # Use it when the whole tool is unwanted; use 'tools' below when only some revisions are.
 skip_tools:
+- name: gemini_dump
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile, also the newest one (checked 23/12/2026 after the uninstall)"
+- name: gemini_mendel_errors
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile, also the newest one (checked 23/12/2026 after the uninstall)"
+- name: gemini_recessive_and_dominant
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile, also the newest one (checked 23/12/2026 after the uninstall)"
+- name: gemini_region
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile, also the newest one (checked 23/12/2026 after the uninstall)"
+- name: hmmer3
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile, also the newest one (checked 23/12/2026 after the uninstall)"
 - name: compare_humann2_output
   owner: bebatut
   reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
@@ -769,12 +784,6 @@ tools:
   - 8850488002dc
   - 9db3e299b1c8
   reason: "Hidden on usegalaxy.eu: gemini_de_novo 0.18.1.0, gemini_de_novo 0.18.1.1"
-- name: gemini_dump
-  owner: iuc
-  revisions:
-  - 40f85b45e472
-  - 96a2d270bf0f
-  reason: "Hidden on usegalaxy.eu: gemini_dump 0.18.1.0, gemini_dump 0.18.1.1"
 - name: gemini_fusions
   owner: iuc
   revisions:
@@ -795,29 +804,11 @@ tools:
   revisions:
   - 93a391b4602c
   reason: "Hidden on usegalaxy.eu: gemini_lof_sieve 0.18.1.1"
-- name: gemini_mendel_errors
-  owner: iuc
-  revisions:
-  - 009a8d614a83
-  - 00c2734b3bea
-  reason: "Hidden on usegalaxy.eu: gemini_mendel_errors 0.18.1.0, gemini_mendel_errors 0.18.1.1"
 - name: gemini_qc
   owner: iuc
   revisions:
   - 246ad1a7ff20
   reason: "Hidden on usegalaxy.eu: gemini_qc 0.18.1.1"
-- name: gemini_recessive_and_dominant
-  owner: iuc
-  revisions:
-  - 05124dc72dba
-  - 86f3aac4418d
-  reason: "Hidden on usegalaxy.eu: gemini_recessive_and_dominant 0.18.1.0, gemini_recessive_and_dominant 0.18.1.1"
-- name: gemini_region
-  owner: iuc
-  revisions:
-  - 0239bb5482c1
-  - 601b70d10d92
-  reason: "Hidden on usegalaxy.eu: gemini_region 0.18.1.0, gemini_region 0.18.1.1"
 - name: gemini_roh
   owner: iuc
   revisions:
@@ -833,11 +824,6 @@ tools:
   revisions:
   - cdd90678004a
   reason: "Hidden on usegalaxy.eu: gemini_stats 0.18.1.1"
-- name: hmmer3
-  owner: iuc
-  revisions:
-  - 54b6b4d0613a
-  reason: "Hidden on usegalaxy.eu: hmmer_alimask 0.1.0, hmmer_hmmalign 0.1.0, hmmer_hmmbuild 0.1.0, hmmer_hmmconvert 0.1.0, hmmer_hmmemit 0.1.0, hmmer_hmmfetch 0.1.0, hmmer_hmmscan 0.1.0, hmmer_hmmsearch 0.1.0, hmmer_jackhmmer 0.1.0, hmmer_nhmmer 0.1.0, hmmer_nhmmscan 0.1.0, hmmer_phmmer 0.1.0"
 - name: humann2_associate
   owner: iuc
   revisions:

@@ -677,10 +677,6 @@ tools:
     owner: iuc
     tool_panel_section_label: Annotation
 
-  - name: hmmer3
-    owner: iuc
-    tool_panel_section_label: Annotation
-
   - name: hmmer_alimask
     owner: iuc
     tool_panel_section_label: Annotation

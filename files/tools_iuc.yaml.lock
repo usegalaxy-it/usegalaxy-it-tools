@@ -951,11 +951,6 @@ tools:
   - d2590ecc4189
   - e13b801516dd
   tool_panel_section_label: Annotation
-- name: hmmer3
-  owner: iuc
-  revisions:
-  - b5066aa77fea
-  tool_panel_section_label: Annotation
 - name: hmmer_alimask
   owner: iuc
   revisions:
