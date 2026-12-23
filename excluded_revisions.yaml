@@ -1,8 +1,229 @@
-# Tool revisions that must not be installed on usegalaxy.it.
-# scripts/apply_exclusions.py removes them from files/ (scripts/sync_all.sh runs it at the end; lint_all.sh checks it),
-# and scripts/import_from_eu.py does not propose to re-add a repository whose locked revisions are all excluded.
-# Only the listed revisions are excluded: a newer revision of the same repository is installed as usual.
-# To allow a revision again, remove it from this file.
+# What usegalaxy.it does not import from usegalaxy-eu-tools and does not install.
+# Read by scripts/import_from_eu.py, scripts/apply_exclusions.py (run by sync_all.sh), scripts/lint_all.sh
+# and scripts/uninstall_excluded.py. Tools that are installed but hidden from the tool panel are not here:
+# see inventories/prod/hidden_tools.yml in infrastructure-playbook.
+
+# EU tools files that are never imported (import_from_eu.py does not propose them).
+skip_files:
+- name: astronomy.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: cheminformatics.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: earlhaminst.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: galaxy-australia.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: graphclust.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: guerler.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: imaging.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: legacy_tools.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: materials.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: spatialomics.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: tdm.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: training.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: ufz.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: zizmor.yml
+  reason: "Not a tools file (GitHub Actions linter configuration)"
+
+# Repositories that are never imported, at any revision, also future ones (import_from_eu.py does not propose
+# them, apply_exclusions.py removes them from files/, lint_all.sh fails if one is there).
+# Use it when the whole tool is unwanted; use 'tools' below when only some revisions are.
+skip_tools:
+- name: compare_humann2_output
+  owner: bebatut
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: rdkit
+  owner: bgruening
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: search_protein_search_database
+  owner: bgruening
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: stress_ng
+  owner: bgruening-util
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: sed_wrapper
+  owner: bjoern-gruening
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: cpt_related_genomes_prot
+  owner: cpt
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: bwa_mem
+  owner: crs4
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: bamleftalign
+  owner: devteam
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: bwa_wrappers
+  owner: devteam
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_compute_graph
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_filter_cells
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_filter_genes
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_find_cluster
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_find_markers
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_find_variable_genes
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_integrate_bbknn
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_integrate_combat
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_integrate_harmony
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_integrate_mnn
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_multiplet_scrublet
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_normalise_data
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_parameter_iterator
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_plot_embed
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_plot_scrublet
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_plot_trajectory
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_read_10x
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_regress_variable
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_diffmap
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_dpt
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_fdg
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_paga
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_pca
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_tsne
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_umap
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_scale_data
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: seurat_create_seurat_object
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: maxquant_mqpar
+  owner: galaxyp
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: episcanpy_build_matrix
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: episcanpy_cluster_embed
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: episcanpy_preprocess
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: gemini_comp_hets
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: gemini_de_novo
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_associate
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_genefamilies_genus_level
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_join_tables
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_reduce_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_regroup_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_rename_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_renorm_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_rna_dna_norm
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_split_stratified_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_split_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_strain_profiler
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_unpack_pathways
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann_associate
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann_rna_dna_norm
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann_strain_profiler
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: spades
+  owner: lionelguy
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: fasta_stats
+  owner: simon-gladman
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+
+# Tools that are only in usegalaxy.it: import_from_eu.py never proposes to remove them.
+keep_tools: []
+# - name: <name>
+#   owner: <owner>
+#   reason: "..."
+
+# Revisions that must not be installed. Only the listed revisions are excluded: a newer revision of the same
+# repository is proposed and installed as usual. To allow a revision again, remove it from this list.
 tools:
 - name: bigwig_to_bedgraph
   owner: bgruening

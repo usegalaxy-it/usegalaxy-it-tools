@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drop the tool revisions listed in excluded_revisions.yaml (repository root) from files/.
+"""Drop from files/ the revisions and repositories excluded in excluded_revisions.yaml (repository root).
 
 usegalaxy.eu still lists some revisions that usegalaxy.it does not install: those that
 cannot run (the Conda environment cannot be built and there is no container) and those
@@ -7,7 +7,8 @@ hidden on usegalaxy.eu. Without this step the monthly alignment would put them b
 fix-lockfile.py / update-tool.py re-add their revisions to the lockfiles.
 
 For every *.yaml.lock / *.yml.lock of files/:
-  * the excluded revisions are removed from the entry of that repository;
+  * the repositories in skip_tools are removed, at any revision;
+  * the revisions in tools are removed from the entry of that repository;
   * an entry left without revisions is removed, and so is the entry of the same
     repository in the paired yaml (it would only make fix-lockfile.py add it again).
 A yaml entry that pins revisions itself loses the excluded ones the same way.
@@ -16,7 +17,7 @@ Files are edited as text: everything else (comments, order, quoting) is left as 
 
 Usage:
   scripts/apply_exclusions.py            # edit files/
-  scripts/apply_exclusions.py --check    # change nothing; exit 1 if an excluded revision is still there
+  scripts/apply_exclusions.py --check    # change nothing; exit 1 if something excluded is still there
 """
 
 import argparse
@@ -27,23 +28,14 @@ import sys
 
 import yaml
 
+from exclusions import Rules
+
 REPO_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 EXCLUDED = "excluded_revisions.yaml"
 
 ITEM_RE = re.compile(r"^(\s*)- name:\s*['\"]?([^'\"\s]+)['\"]?\s*$")
 OWNER_RE = re.compile(r"^\s+owner:\s*['\"]?([^'\"\s]+)['\"]?\s*$")
 REV_RE = re.compile(r"^(\s*)-\s*['\"]?([0-9a-f]{12})['\"]?\s*(#.*)?$")
-
-
-def load_exclusions(path):
-    if not os.path.isfile(path):
-        return {}
-    with open(path) as fh:
-        doc = yaml.safe_load(fh) or {}
-    excluded = {}
-    for e in doc.get("tools") or []:
-        excluded.setdefault((e["name"], e["owner"]), set()).update(e["revisions"])
-    return excluded
 
 
 def blocks(lines):
@@ -122,8 +114,9 @@ def main():
     ap.add_argument("--exclusions", default=os.path.join(REPO_DIR, EXCLUDED))
     args = ap.parse_args()
 
-    excluded = load_exclusions(args.exclusions)
-    if not excluded:
+    rules = Rules(args.exclusions)
+    excluded, skip = rules.excluded_revisions(), set(rules.skip_tools)
+    if not (excluded or skip):
         print("no exclusions (%s missing or empty)" % EXCLUDED)
         return 0
 
@@ -133,7 +126,7 @@ def main():
     for lock in locks:
         with open(lock) as fh:
             lines = fh.read().splitlines()
-        new, revs, gone = edit(lines, excluded)
+        new, revs, gone = edit(lines, excluded, drop_keys=skip)
         # only drop from the yaml the repositories that have no other entry left in the lockfile
         still = {(n, o) for _, _, n, o in blocks(new)}
         gone = {k for k in gone if k not in still}
@@ -144,7 +137,8 @@ def main():
         if os.path.isfile(yml):
             with open(yml) as fh:
                 ylines = fh.read().splitlines()
-            ynew, yrevs, ygone = edit(ylines, excluded, drop_keys=gone)
+            ynew, yrevs, ygone = edit(ylines, excluded, drop_keys=gone | skip)
+            gone |= ygone
             revs += yrevs
             if ynew != ylines:
                 files.append((yml, ynew))
@@ -157,14 +151,15 @@ def main():
         for key, rev in revs:
             print("%s: %s/%s %s" % (os.path.basename(lock), key[1], key[0], rev))
         for key in sorted(gone):
-            print("%s: %s/%s removed (no revision left)" % (os.path.basename(lock), key[1], key[0]))
+            print("%s: %s/%s removed (%s)" % (os.path.basename(lock), key[1], key[0],
+                                             "skip_tools" if key in skip else "no revision left"))
 
     if args.check:
         if changes:
-            print("excluded revisions found in: " + ", ".join(sorted(set(changes))))
+            print("excluded revisions or repositories found in: " + ", ".join(sorted(set(changes))))
             print("run scripts/apply_exclusions.py")
             return 1
-        print("no excluded revisions in files/")
+        print("nothing excluded in files/")
         return 0
     print("%d files changed" % len(set(changes)))
     return 0

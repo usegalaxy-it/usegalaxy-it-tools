@@ -15,8 +15,9 @@ Documentation available [here](https://usegalaxy-it.github.io/documentation/tool
 | `scripts/lint_all.sh` | Validates the yaml files of `files/` with the EU schema |
 | `scripts/install_all.sh` | Installs the lockfiles of `files/` on the Galaxy server with `shed-tools` |
 | `trim-revisions/` | `trim_revisions.py` and the reports of the trimmed lockfiles |
-| `excluded_revisions.yaml` | Tool revisions that must not be installed (see [section 3](#3-excluded-revisions)) |
-| `scripts/apply_exclusions.py` | Removes the excluded revisions from `files/` (run by `sync_all.sh`, checked by `lint_all.sh`) |
+| `excluded_revisions.yaml` | What is not imported or installed: EU files, repositories, revisions (see [section 3](#3-what-is-not-imported-or-installed-excluded_revisionsyaml)) |
+| `scripts/apply_exclusions.py` | Removes the excluded revisions and repositories from `files/` (run by `sync_all.sh`, checked by `lint_all.sh`) |
+| `scripts/exclusions.py` | Reads and extends `excluded_revisions.yaml` (used by the other scripts) |
 | `scripts/uninstall_excluded.py` | Uninstalls the excluded revisions from Galaxy (dry run by default) |
 
 ### Requirements
@@ -69,7 +70,7 @@ usegalaxy-eu-tools @ b602eed  ->  files
   asaim.yaml        30             -  NEW (not in files/)
 
 == asaim.yaml: NOT in files/ (30 tools; lockfile in EU: yes) ==
-  Import asaim.yaml into files/? [y/N/q] y
+  Import asaim.yaml into files/? (s = never propose it again) [y/N/s/q] y
   Also import asaim.yaml.lock (to trim with trim-revisions, then sync)? [Y/n/q] n
 ```
 
@@ -116,7 +117,7 @@ Tools are matched by `(name, owner)`. The differences are grouped in three categ
 | --- | --- |
 | `y` | apply to all |
 | `n` | skip (default) |
-| `i` | go one by one (`a` = yes to all the rest) |
+| `i` | go one by one (`a` = yes to all the rest; `s` = new tool, never propose it again; `k` = tool only in `files/`, never propose to remove it: both are saved in `excluded_revisions.yaml`, see [section 3](#3-what-is-not-imported-or-installed-excluded_revisionsyaml)) |
 | `l` | list all the tools of the category |
 | `q` | quit |
 
@@ -209,29 +210,56 @@ file, so that its first installation does not install every old revision.
 
 ---
 
-## 3. Excluded revisions
+## 3. What is not imported or installed (`excluded_revisions.yaml`)
 
-Some revisions listed by usegalaxy.eu must not be installed on usegalaxy.it. `excluded_revisions.yaml` lists them, with
-the reason:
+`excluded_revisions.yaml` holds every decision about what usegalaxy.it does **not** take from usegalaxy.eu, so that
+each decision is taken once and the monthly alignment does not ask again. It has four sections:
 
-- **cannot run**: the Conda environment cannot be built and there is no container for them;
+| Section | Content | Effect |
+| --- | --- | --- |
+| `skip_files` | EU tools files (`name`, `reason`) | `import_from_eu.py` does not propose them (status `skip_files: <reason>`) |
+| `skip_tools` | Repositories (`name`, `owner`, `reason`) | Never imported, at **any** revision, future ones too; removed from `files/`; uninstalled |
+| `keep_tools` | Repositories only in usegalaxy.it (`name`, `owner`, `reason`) | `import_from_eu.py` never proposes to remove them |
+| `tools` | Revisions (`name`, `owner`, `revisions`, `reason`) | Only these revisions are not installed; a newer revision is proposed as usual |
+
+Reasons used so far:
+
+- **cannot run** (`tools`): the Conda environment cannot be built and there is no container. Only the revisions are
+  excluded, because a newer revision may work.
 - **hidden on usegalaxy.eu** (decided 23/12/2026): usegalaxy.eu installs them but hides them, so usegalaxy.it does not
-  install them at all. Exceptions, kept installed and hidden with a toolbox filter
-  (`inventories/prod/hidden_tools.yml` in infrastructure-playbook): revisions with a tool used by IWC workflows, and
-  revisions that also contain tools usegalaxy.eu shows (a revision cannot be uninstalled in part).
+  install them at all. In `skip_tools` when usegalaxy.eu hides every revision in its lockfile, in `tools` otherwise.
+  Exceptions, kept installed and hidden with a toolbox filter (`inventories/prod/hidden_tools.yml` in
+  infrastructure-playbook): revisions with a tool used by IWC workflows, and revisions that also contain tools
+  usegalaxy.eu shows (a revision cannot be uninstalled in part).
 
-They are kept out of `files/` at every step of the monthly alignment:
+Tools that are installed but hidden from the tool panel are **not** in this file: they are in `hidden_tools.yml`.
 
-- `scripts/import_from_eu.py` does not propose to add a repository whose revisions in the EU lockfile are all
-  excluded (it prints them as `excluded ..., not proposed`). A newer revision, not in the list, is proposed as usual.
+The file is applied at every step of the monthly alignment:
+
+- `scripts/import_from_eu.py` leaves out the files in `skip_files`, the repositories in `skip_tools`, the repositories
+  whose revisions in the EU lockfile are all in `tools`, and does not propose to remove the repositories in
+  `keep_tools`. It prints what it leaves out, and the status table counts it (`N left out by excluded_revisions.yaml`).
 - `scripts/sync_all.sh` ends with `scripts/apply_exclusions.py`: `fix-lockfile.py` and `update-tool.py` may add an
-  excluded revision back, and this step removes it again. An entry left without revisions is removed from the lockfile
-  and from its yaml.
-- `scripts/lint_all.sh` fails if an excluded revision is still in `files/`.
+  excluded revision back, and this step removes it again, together with any entry of a `skip_tools` repository. An
+  entry left without revisions is removed from the lockfile and from its yaml.
+- `scripts/lint_all.sh` fails if an excluded revision or a `skip_tools` repository is still in `files/`.
+- `scripts/uninstall_excluded.py` uninstalls the installed revisions in `tools` and every installed revision of the
+  repositories in `skip_tools`.
 
-### 3.1 Exclude a revision
+### 3.1 Add a decision during the import
 
-1. Add it to `excluded_revisions.yaml` (`name`, `owner`, `revisions`, `reason`).
+When `import_from_eu.py` asks one by one (answer `i`), two more answers save the decision in `excluded_revisions.yaml`,
+after asking for the reason:
+
+- `s` on a new tool: adds it to `skip_tools`;
+- `k` on a tool that is only in `files/`: adds it to `keep_tools`.
+
+For a file that is not in `files/`, `s` adds it to `skip_files`. The entry is added at the top of the section; the rest
+of the file is left as it is. Commit `excluded_revisions.yaml` with the rest of the alignment.
+
+### 3.2 Exclude a tool or a revision by hand
+
+1. Add it to the right section of `excluded_revisions.yaml`, with the reason.
 2. `scripts/apply_exclusions.py` and review `git diff files/`.
 3. Uninstall it from Galaxy (removing it from `files/` does not uninstall it, see 2.3):
 
@@ -245,9 +273,8 @@ Galaxy reload its toolbox, so go in batches with `--limit` and run the same comm
 uninstalled are skipped. A failed uninstall is reported and the script goes on; the summary lists the failures and the
 exit code is 1. Everything is also written to `uninstall_excluded-<date>.log`.
 
-To allow a revision again, remove it from `excluded_revisions.yaml`.
+To allow a file, a tool or a revision again, remove it from `excluded_revisions.yaml`.
 
-Only the listed revisions are excluded: if usegalaxy.eu later adds a newer revision of a repository it still hides,
-`import_from_eu.py` proposes it like any other new revision. Check the EU hidden list before accepting it, and add it
-here if it is hidden too.
-
+A repository that is only in `tools` is excluded at the listed revisions only: if usegalaxy.eu later adds a newer
+revision, `import_from_eu.py` proposes it like any other new revision. If it is hidden on usegalaxy.eu too, answer `s`
+to move the whole repository to `skip_tools`.

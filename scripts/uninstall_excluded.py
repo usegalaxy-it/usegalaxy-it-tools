@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Uninstall from Galaxy the repository revisions listed in excluded_revisions.yaml.
+"""Uninstall from Galaxy the repositories and revisions excluded in excluded_revisions.yaml.
+
+Excluded are the revisions listed under 'tools' and every revision of the repositories under
+'skip_tools'.
 
 Dry run by default: lists the installed revisions that match, with the reason of the
 exclusion and the tools each revision contains. With --apply, uninstalls them
@@ -20,21 +23,12 @@ import datetime
 import os
 import sys
 
-import yaml
 from bioblend.galaxy import GalaxyInstance
+
+from exclusions import Rules
 
 REPO_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 TOOL_SHED = "https://toolshed.g2.bx.psu.edu"
-
-
-def load_exclusions(path):
-    """(name, owner) -> {revision: reason}"""
-    excluded = {}
-    with open(path) as fh:
-        for e in (yaml.safe_load(fh) or {}).get("tools") or []:
-            for rev in e["revisions"]:
-                excluded.setdefault((e["name"], e["owner"]), {})[rev] = e.get("reason", "")
-    return excluded
 
 
 def tools_by_revision(gi):
@@ -63,7 +57,7 @@ def main():
     key = os.environ.get("GALAXY_API_KEY")
     if not key:
         sys.exit("set GALAXY_API_KEY (admin key)")
-    excluded = load_exclusions(args.exclusions)
+    rules = Rules(args.exclusions)
 
     log = open(args.log, "a")
 
@@ -77,7 +71,11 @@ def main():
     for repo in gi.toolshed.get_repositories():
         if repo.get("deleted") or repo.get("status") in ("Uninstalled", "Deactivated"):
             continue
-        revs = excluded.get((repo["name"], repo["owner"]))
+        key = (repo["name"], repo["owner"])
+        if key in rules.skip_tools:
+            matches.append((repo, repo.get("changeset_revision"), "skip_tools: " + rules.skip_tools[key]))
+            continue
+        revs = rules.revisions.get(key)
         if not revs:
             continue
         hit = sorted({repo.get("changeset_revision"), repo.get("installed_changeset_revision")} & set(revs))
