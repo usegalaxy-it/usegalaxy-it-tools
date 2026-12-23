@@ -1128,11 +1128,6 @@ tools:
   revisions:
   - f8645e707fd8
   tool_panel_section_label: NCBI Blast
-- name: search_protein_search_database
-  owner: bgruening
-  revisions:
-  - 6083fd50e6a3
-  tool_panel_section_label: NCBI Blast
 - name: carveme
   owner: bgruening
   revisions:
@@ -1142,12 +1137,6 @@ tools:
   owner: bebatut
   revisions:
   - 662a334004b4
-  - fdfb35745104
-  tool_panel_section_label: Metagenomic Analysis
-- name: compare_humann2_output
-  owner: bebatut
-  revisions:
-  - 844fcd42ec7c
   tool_panel_section_label: Metagenomic Analysis
 - name: format_cd_hit_output
   owner: bebatut
@@ -1269,11 +1258,6 @@ tools:
   owner: bgruening
   revisions:
   - 0a6a35172776
-  tool_panel_section_label: Other Tools
-- name: stress_ng
-  owner: bgruening-util
-  revisions:
-  - 254cd55c9900
   tool_panel_section_label: Other Tools
 - name: dewseq
   owner: rnateam
@@ -1441,7 +1425,6 @@ tools:
   owner: bgruening
   revisions:
   - 3b395a0a8c02
-  - 53bd3f589de0
   tool_panel_section_label: Text Manipulation
 - name: pharmcat
   owner: bgruening

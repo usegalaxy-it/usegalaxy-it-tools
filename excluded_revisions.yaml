@@ -1,0 +1,943 @@
+# What usegalaxy.it does not import from usegalaxy-eu-tools and does not install.
+# Read by scripts/import_from_eu.py, scripts/apply_exclusions.py (run by sync_all.sh), scripts/lint_all.sh
+# and scripts/uninstall_excluded.py. Tools that are installed but hidden from the tool panel are not here:
+# see inventories/prod/hidden_tools.yml in infrastructure-playbook.
+
+# EU tools files that are never imported (import_from_eu.py does not propose them).
+skip_files:
+- name: astronomy.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: cheminformatics.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: earlhaminst.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: galaxy-australia.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: graphclust.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: guerler.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: imaging.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: legacy_tools.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: materials.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: spatialomics.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: tdm.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: training.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: ufz.yaml
+  reason: "Not imported so far; decision postponed (23/12/2026)"
+- name: zizmor.yml
+  reason: "Not a tools file (GitHub Actions linter configuration)"
+
+# Repositories that are never imported, at any revision, also future ones (import_from_eu.py does not propose
+# them, apply_exclusions.py removes them from files/, lint_all.sh fails if one is there).
+# Use it when the whole tool is unwanted; use 'tools' below when only some revisions are.
+skip_tools:
+- name: compare_humann2_output
+  owner: bebatut
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: rdkit
+  owner: bgruening
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: search_protein_search_database
+  owner: bgruening
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: stress_ng
+  owner: bgruening-util
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: sed_wrapper
+  owner: bjoern-gruening
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: cpt_related_genomes_prot
+  owner: cpt
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: bwa_mem
+  owner: crs4
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: bamleftalign
+  owner: devteam
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: bwa_wrappers
+  owner: devteam
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_compute_graph
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_filter_cells
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_filter_genes
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_find_cluster
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_find_markers
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_find_variable_genes
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_integrate_bbknn
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_integrate_combat
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_integrate_harmony
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_integrate_mnn
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_multiplet_scrublet
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_normalise_data
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_parameter_iterator
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_plot_embed
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_plot_scrublet
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_plot_trajectory
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_read_10x
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_regress_variable
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_diffmap
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_dpt
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_fdg
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_paga
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_pca
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_tsne
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_run_umap
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: scanpy_scale_data
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: seurat_create_seurat_object
+  owner: ebi-gxa
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: maxquant_mqpar
+  owner: galaxyp
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: episcanpy_build_matrix
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: episcanpy_cluster_embed
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: episcanpy_preprocess
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: gemini_comp_hets
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: gemini_de_novo
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_associate
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_genefamilies_genus_level
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_join_tables
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_reduce_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_regroup_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_rename_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_renorm_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_rna_dna_norm
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_split_stratified_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_split_table
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_strain_profiler
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann2_unpack_pathways
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann_associate
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann_rna_dna_norm
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: humann_strain_profiler
+  owner: iuc
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: spades
+  owner: lionelguy
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+- name: fasta_stats
+  owner: simon-gladman
+  reason: "Hidden on usegalaxy.eu: every revision in the EU lockfile (23/12/2026)"
+
+# Tools that are only in usegalaxy.it: import_from_eu.py never proposes to remove them.
+keep_tools: []
+# - name: <name>
+#   owner: <owner>
+#   reason: "..."
+
+# Revisions that must not be installed. Only the listed revisions are excluded: a newer revision of the same
+# repository is proposed and installed as usual. To allow a revision again, remove it from this list.
+tools:
+- name: bigwig_to_bedgraph
+  owner: bgruening
+  revisions:
+  - 3799012ce2ff
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: bigwig_to_bedgraph 0.1.0"
+- name: confab
+  owner: bgruening
+  revisions:
+  - 039ef13e3676
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: ctb_confab 0.1"
+- name: ctb_machine_learning
+  owner: bgruening
+  revisions:
+  - fe542273784f
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: ctb_mds_plot 0.1"
+- name: dotknot
+  owner: bgruening
+  revisions:
+  - 42d20ff5da1b
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: dotknot 1.3.1"
+- name: interproscan5
+  owner: bgruening
+  revisions:
+  - e32f2ea6a139
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: interproscan 5.0.0"
+- name: numeric_clustering
+  owner: bgruening
+  revisions:
+  - a3fd214e7555
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: numeric_clustering 0.9"
+- name: split_file_on_column
+  owner: bgruening
+  revisions:
+  - b60f2452580e
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: tp_split_on_column 0.2"
+- name: yq
+  owner: bgruening
+  revisions:
+  - 53bd3f589de0
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: yq 4.53.3+galaxy0"
+- name: cpt_intersect_adjacent
+  owner: cpt
+  revisions:
+  - 7e393668b4b9
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: edu.tamu.cpt.gff3.intersect_and_adjacent 21.0.0"
+- name: sopra
+  owner: crs4
+  revisions:
+  - 87ffe493b6c1
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: sopra_wpc 0.1"
+- name: best_regression_subsets
+  owner: devteam
+  revisions:
+  - 4f33ec73e445
+  - e769cde223a5
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: BestSubsetsRegression1 0.0.1, BestSubsetsRegression1 1.0.0"
+- name: clustalw
+  owner: devteam
+  revisions:
+  - f8aad74cc8c1
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: clustalw 0.1"
+- name: correlation
+  owner: devteam
+  revisions:
+  - 24e01abf9e34
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: cor2 1.0.0"
+- name: dna_filtering
+  owner: devteam
+  revisions:
+  - 549d2cb4c6f2
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: histogram_rpy 1.0.3"
+- name: hgv_hilbertvis
+  owner: devteam
+  revisions:
+  - e1a9ad05dced
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: hgv_hilbertvis 1.0.0"
+- name: histogram
+  owner: devteam
+  revisions:
+  - cdb9e89e2970
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: histogram_rpy 1.0.3"
+- name: kraken2tax
+  owner: devteam
+  revisions:
+  - 065938419efe
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: Kraken2Tax 1.0"
+- name: mine
+  owner: devteam
+  revisions:
+  - 5e2c89443c44
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: maximal_information_based_nonparametric_exploration 0.0.1"
+- name: principal_component_analysis
+  owner: devteam
+  revisions:
+  - f568051cdf2e
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: pca1 1.0.2"
+- name: scatterplot
+  owner: devteam
+  revisions:
+  - d243056b22ed
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: scatterplot_rpy 1.0.0"
+- name: snpfreq
+  owner: devteam
+  revisions:
+  - 5c3ac057608b
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: hgv_snpFreq 1.0.1"
+- name: ccds_download_era5_af
+  owner: ecology
+  revisions:
+  - 678b94ad35f1
+  - 790cc323a428
+  - f1c56cc73adb
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: ccds_download_era5_af 2.0.0+galaxy1, ccds_download_era5_af 2.0.1+galaxy1, ccds_download_era5_af 2.0.2+galaxy1"
+- name: cmems_download_ic_bc
+  owner: ecology
+  revisions:
+  - 55f6cbefb95c
+  - 5ce6d84e7566
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: cmems_download_ic_bc 2.0.0, cmems_download_ic_bc 2.0.0+galaxy1"
+- name: decoyfasta
+  owner: galaxyp
+  revisions:
+  - c15d72720643
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: decoyfasta 0.2.0"
+- name: karyotype_plot
+  owner: guru-ananda
+  revisions:
+  - d810aa84ee6a
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: karyotype_Plot_1 1.0.0"
+- name: hammock
+  owner: hammock
+  revisions:
+  - 4db310b7e37c
+  - afddbcbc8ee8
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: hammock_1.0 1.0.4, hammock_1.0 1.1.1"
+- name: collection_column_join
+  owner: iuc
+  revisions:
+  - 9c8536c7ed42
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: collection_column_join 0.0.1"
+- name: data_source_iris_tcga
+  owner: iuc
+  revisions:
+  - 588beeb9f0d3
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: data_source_iris_tcga 1.0.0"
+- name: mixcr_analyze
+  owner: iuc
+  revisions:
+  - d38cfb922f95
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: mixcr_analyze 3.0.5.0"
+- name: vegan_fisher_alpha
+  owner: iuc
+  revisions:
+  - d6b92ca3a9a1
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: vegan_fisher_alpha 0.0.3"
+- name: vegan_rarefaction
+  owner: iuc
+  revisions:
+  - dd2705a31239
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: vegan_rarefaction 0.0.3"
+- name: blast2go
+  owner: peterjc
+  revisions:
+  - 8664c4c94764
+  - e23b621eb7bb
+  reason: "b2g4pipe: commercial, not on Conda"
+- name: tmhmm_and_signalp
+  owner: peterjc
+  revisions:
+  - e1996f0f4e85
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: Psortb 0.0.10, promoter2 0.0.13, rxlr_motifs 0.0.17, signalp3 0.0.20, tmhmm2 0.0.17, wolf_psort 0.0.12"
+- name: kinwalker
+  owner: rnateam
+  revisions:
+  - cb66f1d643e4
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: rbc_kinwalker 1.0"
+- name: mirdeep2_mapper
+  owner: rnateam
+  revisions:
+  - ab8cd78709e1
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: rbc_mirdeep2_mapper 2.0.0"
+- name: mirdeep2_quantifier
+  owner: rnateam
+  revisions:
+  - 40dc77f3730c
+  - d5ea61ff12eb
+  reason: "Conda env cannot be built (dry-run 16-17/12/2026) and no image on CVMFS: rbc_mirdeep2_quantifier 2.0.0"
+- name: vienna_rna
+  owner: rnateam
+  revisions:
+  - 04c56f5b0907
+  reason: "vienna_rna 2.1 not on Conda; replaced by rnateam/viennarna_*"
+- name: ega_download_streamer
+  owner: yhoogstrate
+  revisions:
+  - 3e2cccf08053
+  reason: "EGA_download_streamer not on Conda; replaced by iuc/ega_download_client"
+- name: sam_merge
+  owner: devteam
+  revisions:
+  - 1977f1637890
+  - a7a49d31c5cf
+  reason: "sam_merge2 1.1.2/1.2.0 need picard 1.56.0 MergeSamFiles.jar (old tool_dependencies package, not on Conda); removed in #6"
+
+# Tools hidden on usegalaxy.eu (EU tool list of 17/12/2026, hidden=True). Decided 23/12/2026:
+# uninstall them on usegalaxy.it, except the revisions that contain a tool used by IWC workflows
+# or tools that usegalaxy.eu shows (those are hidden instead: inventories/prod/hidden_tools.yml in
+# infrastructure-playbook). Revisions already listed above for another reason are not repeated.
+- name: concatenate_multiple_datasets
+  owner: artbio
+  revisions:
+  - 55cf9d9defd1
+  - 5b2cc63d7a21
+  reason: "Hidden on usegalaxy.eu: cat_multi_datasets 1.4.1, cat_multi_datasets 1.4.2"
+- name: manta
+  owner: artbio
+  revisions:
+  - cb5691381acb
+  reason: "Hidden on usegalaxy.eu: manta 1.6+galaxy8"
+- name: combine_metaphlan2_humann2
+  owner: bebatut
+  revisions:
+  - 31394a0c0242
+  - fdfb35745104
+  reason: "Hidden on usegalaxy.eu: combine_metaphlan2_humann2 0.1.0, combine_metaphlan2_humann2 0.2.0"
+- name: compare_humann2_output
+  owner: bebatut
+  revisions:
+  - 844fcd42ec7c
+  - c1aca37cb1fc
+  reason: "Hidden on usegalaxy.eu: compare_humann2_output 0.1.0, compare_humann2_output 0.2.0"
+- name: stress_ng
+  owner: bgruening-util
+  revisions:
+  - 254cd55c9900
+  reason: "Hidden on usegalaxy.eu: stress_ng 0.12.04+0"
+- name: autodock_vina_prepare_ligand
+  owner: bgruening
+  revisions:
+  - f6eb53a200df
+  reason: "Hidden on usegalaxy.eu: prepare_ligand 0.1.0"
+- name: diffbind
+  owner: bgruening
+  revisions:
+  - 35da05f22058
+  reason: "Hidden on usegalaxy.eu: diffbind 3.12.0+galaxy0"
+- name: natural_product_likeness
+  owner: bgruening
+  revisions:
+  - b2cad51889ea
+  reason: "Hidden on usegalaxy.eu: ctb_np-likeness-calculator 0.2.1"
+- name: opsin
+  owner: bgruening
+  revisions:
+  - cda22c799d0a
+  reason: "Hidden on usegalaxy.eu: ctb_opsin 0.1"
+- name: rdkit
+  owner: bgruening
+  revisions:
+  - 6bb56f3a8de0
+  reason: "Hidden on usegalaxy.eu: ctb_rdkit_describtors 0.1"
+- name: search_protein_search_database
+  owner: bgruening
+  revisions:
+  - 6083fd50e6a3
+  reason: "Hidden on usegalaxy.eu: search_protein_search_database 1.2.0+galaxy0"
+- name: simsearch
+  owner: bgruening
+  revisions:
+  - 52e5c0f2907f
+  reason: "Hidden on usegalaxy.eu: ctb_simsearch 0.1.1"
+- name: uniprot_rest_interface
+  owner: bgruening
+  revisions:
+  - f7ebd1b4783b
+  reason: "Hidden on usegalaxy.eu: uniprot 0.1"
+- name: sed_wrapper
+  owner: bjoern-gruening
+  revisions:
+  - 12ac67b5c81d
+  reason: "Hidden on usegalaxy.eu: sed_stream_editor 0.0.1"
+- name: cpt_related_genomes_prot
+  owner: cpt
+  revisions:
+  - ebcc87a27f9c
+  reason: "Hidden on usegalaxy.eu: edu.tamu.cpt.blast.relatedness.prot 19.1.0.0"
+- name: bwa_mem
+  owner: crs4
+  revisions:
+  - ebb02ba5987c
+  reason: "Hidden on usegalaxy.eu: bwa_mem 0.8.0"
+- name: bamleftalign
+  owner: devteam
+  revisions:
+  - e65540a91b87
+  reason: "Hidden on usegalaxy.eu: bamleftalign 0.0.2"
+- name: bamtools_split
+  owner: devteam
+  revisions:
+  - e2c1b62e1db1
+  reason: "Hidden on usegalaxy.eu: bamSplit 2.4.0"
+- name: bwa_wrappers
+  owner: devteam
+  revisions:
+  - b4427dbb6ced
+  reason: "Hidden on usegalaxy.eu: bwa_color_wrapper 1.0.2, bwa_wrapper 1.2.3"
+- name: scanpy_compute_graph
+  owner: ebi-gxa
+  revisions:
+  - 22bd5861706d
+  - 6417cccad133
+  - f776e3ed3c03
+  reason: "Hidden on usegalaxy.eu: scanpy_compute_graph 1.8.1+galaxy9, scanpy_compute_graph 1.8.1+galaxy93, scanpy_compute_graph 1.9.3+galaxy0"
+- name: scanpy_filter_cells
+  owner: ebi-gxa
+  revisions:
+  - 356fa6c27341
+  - bf1e0bdec1db
+  - e9283529cba1
+  reason: "Hidden on usegalaxy.eu: scanpy_filter_cells 1.8.1+galaxy9, scanpy_filter_cells 1.8.1+galaxy93, scanpy_filter_cells 1.9.3+galaxy0"
+- name: scanpy_filter_genes
+  owner: ebi-gxa
+  revisions:
+  - 474a69c47184
+  - 9a36525a8425
+  - cc64914b0cf4
+  reason: "Hidden on usegalaxy.eu: scanpy_filter_genes 1.8.1+galaxy9, scanpy_filter_genes 1.8.1+galaxy93, scanpy_filter_genes 1.9.3+galaxy0"
+- name: scanpy_find_cluster
+  owner: ebi-gxa
+  revisions:
+  - 2ccd9f9e2cd0
+  - 36735850e461
+  - d19920419c78
+  reason: "Hidden on usegalaxy.eu: scanpy_find_cluster 1.8.1+galaxy9, scanpy_find_cluster 1.8.1+galaxy93, scanpy_find_cluster 1.9.3+galaxy0"
+- name: scanpy_find_markers
+  owner: ebi-gxa
+  revisions:
+  - 64259337506f
+  - d8f5224005bb
+  - f0f78d29130f
+  reason: "Hidden on usegalaxy.eu: scanpy_find_markers 1.8.1+galaxy91, scanpy_find_markers 1.8.1+galaxy93, scanpy_find_markers 1.9.3+galaxy0"
+- name: scanpy_find_variable_genes
+  owner: ebi-gxa
+  revisions:
+  - 273faaa2bd69
+  - 2bc42a6f092b
+  - 64dd8bb151e1
+  reason: "Hidden on usegalaxy.eu: scanpy_find_variable_genes 1.8.1+galaxy93, scanpy_find_variable_genes 1.9.3+galaxy0, scanpy_find_variable_genes 1.9.3+galaxy1"
+- name: scanpy_integrate_bbknn
+  owner: ebi-gxa
+  revisions:
+  - 12fc7e093094
+  - 1fb88fd7dce5
+  - c9da9192eee5
+  reason: "Hidden on usegalaxy.eu: scanpy_integrate_bbknn 1.8.1+galaxy9, scanpy_integrate_bbknn 1.8.1+galaxy93, scanpy_integrate_bbknn 1.9.3+galaxy0"
+- name: scanpy_integrate_combat
+  owner: ebi-gxa
+  revisions:
+  - 3c2ff50cef4a
+  - 3c47bc560688
+  - c6611adc8f4a
+  reason: "Hidden on usegalaxy.eu: scanpy_integrate_combat 1.8.1+galaxy9, scanpy_integrate_combat 1.8.1+galaxy93, scanpy_integrate_combat 1.9.3+galaxy0"
+- name: scanpy_integrate_harmony
+  owner: ebi-gxa
+  revisions:
+  - 18e01a7c55c6
+  - 3111bcf039dd
+  - c354af93f567
+  reason: "Hidden on usegalaxy.eu: scanpy_integrate_harmony 1.8.1+galaxy9, scanpy_integrate_harmony 1.8.1+galaxy93, scanpy_integrate_harmony 1.9.3+galaxy0"
+- name: scanpy_integrate_mnn
+  owner: ebi-gxa
+  revisions:
+  - 3ba9371733a2
+  - e9788746e0f6
+  - ff6decc0f432
+  reason: "Hidden on usegalaxy.eu: scanpy_integrate_mnn 1.8.1+galaxy9, scanpy_integrate_mnn 1.8.1+galaxy93, scanpy_integrate_mnn 1.9.3+galaxy0"
+- name: scanpy_multiplet_scrublet
+  owner: ebi-gxa
+  revisions:
+  - 53ce0e336840
+  - b8126b3bf5d0
+  - fadc4fbf8025
+  reason: "Hidden on usegalaxy.eu: scanpy_multiplet_scrublet 1.8.1+galaxy9, scanpy_multiplet_scrublet 1.8.1+galaxy93, scanpy_multiplet_scrublet 1.9.3+galaxy0"
+- name: scanpy_normalise_data
+  owner: ebi-gxa
+  revisions:
+  - 3027cb62adbd
+  - 4bbb2179521c
+  - 6b97ffba31da
+  reason: "Hidden on usegalaxy.eu: scanpy_normalise_data 1.8.1+galaxy9, scanpy_normalise_data 1.8.1+galaxy93, scanpy_normalise_data 1.9.3+galaxy0"
+- name: scanpy_parameter_iterator
+  owner: ebi-gxa
+  revisions:
+  - 0387a2179f88
+  - 73d43034c860
+  - b9dd12ab0550
+  reason: "Hidden on usegalaxy.eu: scanpy_parameter_iterator 0.0.1+galaxy0, scanpy_parameter_iterator 0.0.1+galaxy3, scanpy_parameter_iterator 0.0.1+galaxy9"
+- name: scanpy_plot_embed
+  owner: ebi-gxa
+  revisions:
+  - 35f6611fb8c3
+  - 7d5c97823f8b
+  - bfb4d298d75f
+  reason: "Hidden on usegalaxy.eu: scanpy_plot_embed 1.8.1+galaxy9, scanpy_plot_embed 1.8.1+galaxy93, scanpy_plot_embed 1.9.3+galaxy0"
+- name: scanpy_plot_scrublet
+  owner: ebi-gxa
+  revisions:
+  - 2d3b13bb704a
+  - 4276a6dea8d1
+  - 6f5509cf3176
+  reason: "Hidden on usegalaxy.eu: scanpy_plot_scrublet 1.8.1+galaxy9, scanpy_plot_scrublet 1.8.1+galaxy93, scanpy_plot_scrublet 1.9.3+galaxy0"
+- name: scanpy_plot_trajectory
+  owner: ebi-gxa
+  revisions:
+  - 9d746af31fe8
+  - cb1992d1804b
+  - f489ccdd423c
+  reason: "Hidden on usegalaxy.eu: scanpy_plot_trajectory 1.8.1+galaxy9, scanpy_plot_trajectory 1.8.1+galaxy93, scanpy_plot_trajectory 1.9.3+galaxy0"
+- name: scanpy_read_10x
+  owner: ebi-gxa
+  revisions:
+  - 078aa23c9374
+  - 9afcfcd1d215
+  - af6ecb5adcc1
+  reason: "Hidden on usegalaxy.eu: scanpy_read_10x 1.8.1+galaxy9, scanpy_read_10x 1.8.1+galaxy93, scanpy_read_10x 1.9.3+galaxy0"
+- name: scanpy_regress_variable
+  owner: ebi-gxa
+  revisions:
+  - 0bab2ae44e7a
+  - 1200b55768ce
+  - bd65279c7ddc
+  reason: "Hidden on usegalaxy.eu: scanpy_regress_variable 1.8.1+galaxy9, scanpy_regress_variable 1.8.1+galaxy93, scanpy_regress_variable 1.9.3+galaxy0"
+- name: scanpy_run_diffmap
+  owner: ebi-gxa
+  revisions:
+  - 79cc06a557b0
+  - afec1d52b87d
+  - e2ca1846080f
+  reason: "Hidden on usegalaxy.eu: scanpy_run_diffmap 1.8.1+galaxy9, scanpy_run_diffmap 1.8.1+galaxy93, scanpy_run_diffmap 1.9.3+galaxy0"
+- name: scanpy_run_dpt
+  owner: ebi-gxa
+  revisions:
+  - 03921aa8b29c
+  - 2e06dabb3f2f
+  - 2f569aa8c920
+  reason: "Hidden on usegalaxy.eu: scanpy_run_dpt 1.8.1+galaxy9, scanpy_run_dpt 1.8.1+galaxy93, scanpy_run_dpt 1.9.3+galaxy0"
+- name: scanpy_run_fdg
+  owner: ebi-gxa
+  revisions:
+  - 7c6581b57ad4
+  - be019b069e31
+  - cef0ddd01875
+  reason: "Hidden on usegalaxy.eu: scanpy_run_fdg 1.8.1+galaxy9, scanpy_run_fdg 1.8.1+galaxy93, scanpy_run_fdg 1.9.3+galaxy0"
+- name: scanpy_run_paga
+  owner: ebi-gxa
+  revisions:
+  - 4e7d55438238
+  - 6b7a5d15a89b
+  - b2768cae00a1
+  reason: "Hidden on usegalaxy.eu: scanpy_run_paga 1.8.1+galaxy9, scanpy_run_paga 1.8.1+galaxy93, scanpy_run_paga 1.9.3+galaxy0"
+- name: scanpy_run_pca
+  owner: ebi-gxa
+  revisions:
+  - 4428dba93375
+  - 59028945c857
+  - f0eecf608220
+  reason: "Hidden on usegalaxy.eu: scanpy_run_pca 1.8.1+galaxy9, scanpy_run_pca 1.8.1+galaxy93, scanpy_run_pca 1.9.3+galaxy0"
+- name: scanpy_run_tsne
+  owner: ebi-gxa
+  revisions:
+  - 181d61d2f3cd
+  - 64cd33540fee
+  - abdb61e4afa3
+  reason: "Hidden on usegalaxy.eu: scanpy_run_tsne 1.8.1+galaxy9, scanpy_run_tsne 1.8.1+galaxy93, scanpy_run_tsne 1.9.3+galaxy0"
+- name: scanpy_run_umap
+  owner: ebi-gxa
+  revisions:
+  - 9984f48961d0
+  - bd4a244faeb8
+  - ea91cfd0444e
+  reason: "Hidden on usegalaxy.eu: scanpy_run_umap 1.8.1+galaxy9, scanpy_run_umap 1.8.1+galaxy93, scanpy_run_umap 1.9.3+galaxy0"
+- name: scanpy_scale_data
+  owner: ebi-gxa
+  revisions:
+  - 4cc9362782b4
+  - bf30bd6355da
+  - f86b2c3bc459
+  reason: "Hidden on usegalaxy.eu: scanpy_scale_data 1.8.1+galaxy9, scanpy_scale_data 1.8.1+galaxy93, scanpy_scale_data 1.9.3+galaxy0"
+- name: seurat_create_seurat_object
+  owner: ebi-gxa
+  revisions:
+  - f8865ae30723
+  reason: "Hidden on usegalaxy.eu: seurat_create_seurat_object 2.3.1+galaxy0"
+- name: maxquant_mqpar
+  owner: galaxyp
+  revisions:
+  - 3fc2116ac6d9
+  - 9cb7dcc07dae
+  reason: "Hidden on usegalaxy.eu: maxquant_mqpar 1.6.10.43, maxquant_mqpar 1.6.3.4"
+- name: bcftools
+  owner: iuc
+  revisions:
+  - e5e78d1e09a6
+  reason: "Hidden on usegalaxy.eu: bcftools_view 0.1.19.0"
+- name: episcanpy_build_matrix
+  owner: iuc
+  revisions:
+  - 1bf008d6d54e
+  - 31a21ba2c5ea
+  reason: "Hidden on usegalaxy.eu: episcanpy_build_matrix 0.3.2+galaxy0, episcanpy_build_matrix 0.3.2+galaxy1"
+- name: episcanpy_cluster_embed
+  owner: iuc
+  revisions:
+  - 4e214c0acd59
+  - 7340d619d7f8
+  reason: "Hidden on usegalaxy.eu: episcanpy_cluster_embed 0.3.2+galaxy0, episcanpy_cluster_embed 0.3.2+galaxy1"
+- name: episcanpy_preprocess
+  owner: iuc
+  revisions:
+  - 4f1baeda3aca
+  - 8ba672d0d8aa
+  reason: "Hidden on usegalaxy.eu: episcanpy_preprocess 0.3.2+galaxy0, episcanpy_preprocess 0.3.2+galaxy1"
+- name: gemini_actionable_mutations
+  owner: iuc
+  revisions:
+  - 712aa8283200
+  reason: "Hidden on usegalaxy.eu: gemini_actionable_mutations 0.18.1.1"
+- name: gemini_burden
+  owner: iuc
+  revisions:
+  - c70d79e0eed7
+  reason: "Hidden on usegalaxy.eu: gemini_burden 0.18.1.1"
+- name: gemini_comp_hets
+  owner: iuc
+  revisions:
+  - 6192f3a2f96f
+  - 62647e2637f6
+  reason: "Hidden on usegalaxy.eu: gemini_comp_hets 0.18.1.0, gemini_comp_hets 0.18.1.1"
+- name: gemini_de_novo
+  owner: iuc
+  revisions:
+  - 8850488002dc
+  - 9db3e299b1c8
+  reason: "Hidden on usegalaxy.eu: gemini_de_novo 0.18.1.0, gemini_de_novo 0.18.1.1"
+- name: gemini_dump
+  owner: iuc
+  revisions:
+  - 40f85b45e472
+  - 96a2d270bf0f
+  reason: "Hidden on usegalaxy.eu: gemini_dump 0.18.1.0, gemini_dump 0.18.1.1"
+- name: gemini_fusions
+  owner: iuc
+  revisions:
+  - b35fd707c586
+  reason: "Hidden on usegalaxy.eu: gemini_fusions 0.18.1.1"
+- name: gemini_gene_wise
+  owner: iuc
+  revisions:
+  - a26f0a30df65
+  reason: "Hidden on usegalaxy.eu: gemini_gene_wise 0.18.1.1"
+- name: gemini_interactions
+  owner: iuc
+  revisions:
+  - a6d326ffbb72
+  reason: "Hidden on usegalaxy.eu: gemini_interactions 0.18.1.1"
+- name: gemini_lof_sieve
+  owner: iuc
+  revisions:
+  - 93a391b4602c
+  reason: "Hidden on usegalaxy.eu: gemini_lof_sieve 0.18.1.1"
+- name: gemini_mendel_errors
+  owner: iuc
+  revisions:
+  - 009a8d614a83
+  - 00c2734b3bea
+  reason: "Hidden on usegalaxy.eu: gemini_mendel_errors 0.18.1.0, gemini_mendel_errors 0.18.1.1"
+- name: gemini_qc
+  owner: iuc
+  revisions:
+  - 246ad1a7ff20
+  reason: "Hidden on usegalaxy.eu: gemini_qc 0.18.1.1"
+- name: gemini_recessive_and_dominant
+  owner: iuc
+  revisions:
+  - 05124dc72dba
+  - 86f3aac4418d
+  reason: "Hidden on usegalaxy.eu: gemini_recessive_and_dominant 0.18.1.0, gemini_recessive_and_dominant 0.18.1.1"
+- name: gemini_region
+  owner: iuc
+  revisions:
+  - 0239bb5482c1
+  - 601b70d10d92
+  reason: "Hidden on usegalaxy.eu: gemini_region 0.18.1.0, gemini_region 0.18.1.1"
+- name: gemini_roh
+  owner: iuc
+  revisions:
+  - ce54eb6fd5f9
+  reason: "Hidden on usegalaxy.eu: gemini_roh 0.18.1.1"
+- name: gemini_set_somatic
+  owner: iuc
+  revisions:
+  - 7b031989ea12
+  reason: "Hidden on usegalaxy.eu: gemini_set_somatic 0.18.1.1"
+- name: gemini_stats
+  owner: iuc
+  revisions:
+  - cdd90678004a
+  reason: "Hidden on usegalaxy.eu: gemini_stats 0.18.1.1"
+- name: hmmer3
+  owner: iuc
+  revisions:
+  - 54b6b4d0613a
+  reason: "Hidden on usegalaxy.eu: hmmer_alimask 0.1.0, hmmer_hmmalign 0.1.0, hmmer_hmmbuild 0.1.0, hmmer_hmmconvert 0.1.0, hmmer_hmmemit 0.1.0, hmmer_hmmfetch 0.1.0, hmmer_hmmscan 0.1.0, hmmer_hmmsearch 0.1.0, hmmer_jackhmmer 0.1.0, hmmer_nhmmer 0.1.0, hmmer_nhmmscan 0.1.0, hmmer_phmmer 0.1.0"
+- name: humann2_associate
+  owner: iuc
+  revisions:
+  - 845c14a229d9
+  - e0c79dd40625
+  reason: "Hidden on usegalaxy.eu: humann2_associate 0.11.1.0, humann2_associate 0.11.1.1"
+- name: humann2_genefamilies_genus_level
+  owner: iuc
+  revisions:
+  - 654548ae1357
+  - 6d364c65c946
+  reason: "Hidden on usegalaxy.eu: humann2_genefamilies_genus_level 0.11.1.0, humann2_genefamilies_genus_level 0.11.1.1"
+- name: humann2_join_tables
+  owner: iuc
+  revisions:
+  - 12103efd0e34
+  - d05ac93eabf3
+  reason: "Hidden on usegalaxy.eu: humann2_join_tables 0.11.1.1, humann2_join_tables 0.11.1.2"
+- name: humann2_reduce_table
+  owner: iuc
+  revisions:
+  - 1c802bbbed99
+  - e0b670a43758
+  reason: "Hidden on usegalaxy.eu: humann2_reduce_table 0.11.1.0, humann2_reduce_table 0.11.1.1"
+- name: humann2_regroup_table
+  owner: iuc
+  revisions:
+  - 6aad8ca3918b
+  - e66ab198ec15
+  reason: "Hidden on usegalaxy.eu: humann2_regroup_table 0.11.1.0, humann2_regroup_table 0.11.1.1"
+- name: humann2_rename_table
+  owner: iuc
+  revisions:
+  - 1e64b34515d9
+  - 639640ad2450
+  reason: "Hidden on usegalaxy.eu: humann2_rename_table 0.11.1.0, humann2_rename_table 0.11.1.1"
+- name: humann2_renorm_table
+  owner: iuc
+  revisions:
+  - c6676a890f50
+  - d77397f09da1
+  reason: "Hidden on usegalaxy.eu: humann2_renorm_table 0.11.1.0, humann2_renorm_table 0.11.1.1"
+- name: humann2_rna_dna_norm
+  owner: iuc
+  revisions:
+  - ac0528dec32b
+  - de70d23958de
+  reason: "Hidden on usegalaxy.eu: humann2_rna_dna_norm 0.11.1.0, humann2_rna_dna_norm 0.11.1.1"
+- name: humann2_split_stratified_table
+  owner: iuc
+  revisions:
+  - 93adca140c9a
+  - d4d2e6e286a4
+  reason: "Hidden on usegalaxy.eu: humann2_split_stratified_table 0.11.1.0, humann2_split_stratified_table 0.11.1.1"
+- name: humann2_split_table
+  owner: iuc
+  revisions:
+  - 7e3fdbe9b6a2
+  - 8b6486103663
+  reason: "Hidden on usegalaxy.eu: humann2_split_table 0.11.1.0, humann2_split_table 0.11.1.1"
+- name: humann2_strain_profiler
+  owner: iuc
+  revisions:
+  - 50f98eb4854d
+  - df0f0e817dca
+  reason: "Hidden on usegalaxy.eu: humann2_strain_profiler 0.11.1.0, humann2_strain_profiler 0.11.1.1"
+- name: humann2_unpack_pathways
+  owner: iuc
+  revisions:
+  - 7f208f1eb64f
+  - cad93abecac9
+  reason: "Hidden on usegalaxy.eu: humann2_unpack_pathways 0.11.1.0, humann2_unpack_pathways 0.11.1.1"
+- name: humann_associate
+  owner: iuc
+  revisions:
+  - 1dbfcd56a5d3
+  - 593e19128c58
+  - fbc22270a6ff
+  reason: "Hidden on usegalaxy.eu: humann_associate 3.6.1+galaxy0, humann_associate 3.7+galaxy0, humann_associate 3.8+galaxy0"
+- name: humann_rna_dna_norm
+  owner: iuc
+  revisions:
+  - 36b8a9ed5ecb
+  - 6795edeb923a
+  - dcc4123cd3e1
+  reason: "Hidden on usegalaxy.eu: humann_rna_dna_norm 3.6.1+galaxy0, humann_rna_dna_norm 3.7+galaxy0, humann_rna_dna_norm 3.8+galaxy0"
+- name: humann_strain_profiler
+  owner: iuc
+  revisions:
+  - 3f6b689894ac
+  - 4704c16a2931
+  - e1f89068ee3a
+  reason: "Hidden on usegalaxy.eu: humann_strain_profiler 3.6.1+galaxy0, humann_strain_profiler 3.7+galaxy0, humann_strain_profiler 3.8+galaxy0"
+- name: spades
+  owner: lionelguy
+  revisions:
+  - 21734680d921
+  reason: "Hidden on usegalaxy.eu: filter_spades_output 0.1, plot_spades_stats 0.1, spades 1.0"
+- name: fasta_stats
+  owner: simon-gladman
+  revisions:
+  - 20ca2574216a
+  reason: "Hidden on usegalaxy.eu: fasta-stats 1.0.0"

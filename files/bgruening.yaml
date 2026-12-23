@@ -795,10 +795,6 @@ tools:
     owner: 'bgruening'
     tool_panel_section_label: 'NCBI Blast'
 
-  - name: 'search_protein_search_database'
-    owner: 'bgruening'
-    tool_panel_section_label: 'NCBI Blast'
-
 
 # METABOLOMICS
 
@@ -810,10 +806,6 @@ tools:
 # METAGENOMIC ANALYSIS
 
   - name: combine_metaphlan2_humann2
-    owner: bebatut
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: compare_humann2_output
     owner: bebatut
     tool_panel_section_label: Metagenomic Analysis
 
@@ -905,10 +897,6 @@ tools:
 
   - name: pynxtools_peak_finding
     owner: bgruening
-    tool_panel_section_label: Other Tools
-
-  - name: stress_ng
-    owner: bgruening-util
     tool_panel_section_label: Other Tools
 
 # PEAK CALLING

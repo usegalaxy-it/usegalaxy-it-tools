@@ -32,6 +32,8 @@ import textwrap
 
 import yaml
 
+from exclusions import Rules
+
 REPO_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 EU_SUBMODULE = "usegalaxy-eu-tools"
 PREVIEW = 25  # tools listed per category unless -v / 'l'
@@ -319,8 +321,11 @@ def show(lines, verbose):
         print("    ... and %d more (answer 'l' to list them all)" % (len(lines) - limit))
 
 
-def choose(title, keys, fmt):
-    """Ask what to do with a category of differences; return the selected keys."""
+def choose(title, keys, fmt, rules=None, section=None):
+    """Ask what to do with a category of differences; return the selected keys.
+
+    One by one, 's' (new tools) adds the tool to skip_tools and 'k' (tools only in files/) adds it
+    to keep_tools of excluded_revisions.yaml: it is not proposed again."""
     if not keys:
         return []
     print("\n  %s: %d" % (title, len(keys)))
@@ -334,15 +339,20 @@ def choose(title, keys, fmt):
         elif answer == "n":
             return []
         else:
+            letter = {"skip_tools": "s", "keep_tools": "k"}.get(section)
+            hint = {"s": ", s = never propose it again", "k": ", k = keep it, never propose to remove it"}
             picked = []
             for pos, key in enumerate(keys):
                 print("    " + fmt(key))
-                a = ask("    apply? (a = yes to all the rest)", "ynaq", "n")
+                a = ask("    apply? (a = yes to all the rest%s)" % hint.get(letter, ""),
+                        "yn" + (letter or "") + "aq", "n")
                 if a == "y":
                     picked.append(key)
                 elif a == "a":
                     picked.extend(keys[pos:])
                     break
+                elif a == letter:
+                    remember(rules, section, key)
             return picked
 
 
@@ -371,7 +381,7 @@ def reference_settings(files_dir):
     return ref or None
 
 
-def import_new(eu, files_dir, dry_run, ref):
+def import_new(eu, files_dir, dry_run, ref, rules):
     lock = eu.path + ".lock"
     has_lock = os.path.isfile(lock)
     print(
@@ -381,7 +391,15 @@ def import_new(eu, files_dir, dry_run, ref):
     if dry_run:
         print("  would propose to import %s%s" % (eu.name, " + %s.lock" % eu.name if has_lock else ""))
         return None
-    if ask("  Import %s into files/?" % eu.name, "ynq", "n") != "y":
+    answer = ask("  Import %s into files/? (s = never propose it again)" % eu.name, "ynsq", "n")
+    if answer == "s":
+        try:
+            reason = input("    reason (saved in excluded_revisions.yaml): ").strip()
+        except EOFError:
+            raise Quit()
+        rules.add("skip_files", {"name": eu.name, "reason": reason or "no reason given"})
+        print("    added to skip_files")
+    if answer != "y":
         return None
     text = eu.text
     differing = {k: v for k, v in (ref or {}).items() if k in eu.header and eu.header[k] != v}
@@ -408,10 +426,72 @@ def import_new(eu, files_dir, dry_run, ref):
     return result
 
 
-def integrate(eu, it, args):
+def eu_locked_revisions(eu):
+    """(name, owner) -> revisions in the EU lockfile of this yaml ({} if there is none)."""
+    lock = eu.path + ".lock"
+    if not os.path.isfile(lock):
+        return {}
+    with open(lock) as fh:
+        doc = yaml.load(fh, Loader=Loader) or {}
+    out = {}
+    for t in doc.get("tools") or []:
+        out.setdefault((t["name"], t["owner"]), set()).update(t.get("revisions") or [])
+    return out
+
+
+def drop_excluded(eu, added, rules, quiet=False):
+    """Keys of 'added' that are not proposed: repositories in skip_tools, and repositories whose
+    revisions in the EU lockfile are all in 'tools' (or EU has no lockfile for them). A newer
+    revision of a repository that is only in 'tools' is proposed as usual."""
+    excluded = rules.excluded_revisions()
+    eu_revs = eu_locked_revisions(eu) if excluded else {}
+    keep, skipped, revs_only = [], [], []
+    for k in added:
+        revs = eu_revs.get(k)
+        if k in rules.skip_tools:
+            skipped.append(k)
+        elif k in excluded and (not revs or revs <= excluded[k]):
+            revs_only.append(k)
+        else:
+            keep.append(k)
+    if skipped and not quiet:
+        print("  skip_tools (excluded_revisions.yaml), not proposed: "
+              + ", ".join("%s/%s" % (o, n) for n, o in sorted(skipped)))
+    if revs_only and not quiet:
+        print("  excluded revisions (excluded_revisions.yaml), not proposed: "
+              + ", ".join("%s/%s" % (o, n) for n, o in sorted(revs_only)))
+    return keep
+
+
+def drop_kept(removed, rules, quiet=False):
+    """Keys of 'removed' in keep_tools are never proposed for removal."""
+    kept = [k for k in removed if k in rules.keep_tools]
+    if kept and not quiet:
+        print("  keep_tools (excluded_revisions.yaml), not proposed for removal: "
+              + ", ".join("%s/%s" % (o, n) for n, o in sorted(kept)))
+    return [k for k in removed if k not in rules.keep_tools]
+
+
+def remember(rules, section, key):
+    """Ask for a reason and add the tool to a section of excluded_revisions.yaml."""
+    try:
+        reason = input("      reason (saved in excluded_revisions.yaml): ").strip()
+    except EOFError:
+        raise Quit()
+    rules.add(section, {"name": key[0], "owner": key[1], "reason": reason or "no reason given"})
+    print("      added to %s" % section)
+
+
+def integrate(eu, it, args, rules):
     if it.tools_line is None:
         raise FileError("%s in files/ has no block-style 'tools:' list: edit it by hand" % it.name)
     added, removed, changed = diff(eu, it)
+    all_added, all_removed = added, removed
+    added = drop_excluded(eu, added, rules)
+    removed = drop_kept(removed, rules)
+    # these stay different from EU: the check below expects them
+    skipped = set(all_added) - set(added)
+    kept = set(all_removed) - set(removed)
     print(
         "\n== %s: %d new in EU, %d changed in EU, %d only in files/ =="
         % (eu.name, len(added), len(changed), len(removed))
@@ -435,19 +515,21 @@ def integrate(eu, it, args):
         return "- " + fmt_tool(k, it.groups[k])
 
     cats = [
-        ("New in EU, not in files/ -> would be ADDED", added, f_add),
-        ("Different in EU -> would be UPDATED to the EU version", changed, f_chg),
+        ("New in EU, not in files/ -> would be ADDED", added, f_add, "skip_tools"),
+        ("Different in EU -> would be UPDATED to the EU version", changed, f_chg, None),
         ("In files/ but not in EU (removed upstream or specific to usegalaxy.it) -> would be REMOVED",
-         removed, f_rm),
+         removed, f_rm, "keep_tools"),
     ]
     if args.dry_run:
-        for title, keys, fmt in cats:
+        for title, keys, fmt, _ in cats:
             if keys:
                 print("\n  %s: %d" % (title, len(keys)))
                 show([fmt(k) for k in keys], args.verbose)
         return None
 
-    sel_add, sel_chg, sel_rm = (choose(t, k, f) for t, k, f in cats)
+    sel_add, sel_chg, sel_rm = (choose(t, k, f, rules, sec) for t, k, f, sec in cats)
+    skipped |= {k for k in added if k in rules.skip_tools}  # answered 's' just now
+    kept |= {k for k in removed if k in rules.keep_tools}  # answered 'k' just now
     if not (sel_add or sel_chg or sel_rm):
         print("\n  nothing applied")
         return None
@@ -455,7 +537,8 @@ def integrate(eu, it, args):
     new_text = "\n".join(new_lines) + "\n"
     verify(
         new_text, it, eu,
-        [set(added) - set(sel_add), set(removed) - set(sel_rm), set(changed) - set(sel_chg)],
+        [(set(added) - set(sel_add)) | skipped, (set(removed) - set(sel_rm)) | kept,
+         set(changed) - set(sel_chg)],
     )
     with open(it.path, "w") as fh:
         fh.write(new_text)
@@ -563,17 +646,28 @@ def main():
             die(str(exc))
         (eu_files if f.blocks else skipped).append(f)
     chosen = select(eu_files, args.file)
+    rules = Rules()
 
     entries, rows = [], [("file", "EU tools", "files/ tools", "status")]
     for eu in chosen:
         it_path, it = find_in_files(files_dir, eu.name), None
         status, usable = "NEW (not in files/)", True
+        if not it_path and rules.file_skipped(eu.name):
+            rows.append((eu.name, str(len(eu.groups)), "-",
+                         "skip_files: %s" % rules.file_skipped(eu.name)))
+            continue
         if it_path:
             try:
                 it = ToolsFile(it_path)
                 added, removed, changed = diff(eu, it)
+                n_rules = len(added) + len(removed)
+                added = drop_excluded(eu, added, rules, quiet=True)
+                removed = drop_kept(removed, rules, quiet=True)
+                n_rules -= len(added) + len(removed)
                 status = "identical" if not (added or removed or changed) else (
                     "differs: +%d -%d ~%d" % (len(added), len(removed), len(changed)))
+                if n_rules:
+                    status += " (%d left out by excluded_revisions.yaml)" % n_rules
                 if eu.header != it.header:
                     status += " [top-level settings differ]"
             except FileError as exc:
@@ -601,11 +695,11 @@ def main():
         for eu, it in entries:
             try:
                 if it is None:
-                    res = import_new(eu, files_dir, args.dry_run, ref)
+                    res = import_new(eu, files_dir, args.dry_run, ref, rules)
                     if res:
                         imported.append(res)
                 else:
-                    res = integrate(eu, it, args)
+                    res = integrate(eu, it, args, rules)
                     if res:
                         updated.append(res)
             except FileError as exc:

@@ -231,12 +231,6 @@ tools:
   - 9c52362ae7bb
   - fce1301d386c
   tool_panel_section_label: Proteomics
-- name: maxquant_mqpar
-  owner: galaxyp
-  revisions:
-  - 3fc2116ac6d9
-  - 9cb7dcc07dae
-  tool_panel_section_label: Proteomics
 - name: peptideshaker
   owner: galaxyp
   revisions:
@@ -278,11 +272,6 @@ tools:
   - 09e0ae6f661b
   - 58f9cf0de6d4
   - a26f5807eb85
-  tool_panel_section_label: Proteomics
-- name: decoyfasta
-  owner: galaxyp
-  revisions:
-  - c15d72720643
   tool_panel_section_label: Proteomics
 - name: blastxml_to_tabular_selectable
   owner: galaxyp

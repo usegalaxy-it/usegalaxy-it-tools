@@ -32,3 +32,6 @@ for i in "${FILES[@]}"; do
   echo "Updating ${i}..."
   python3 "$EU_TOOLS/scripts/update-tool.py" "$i"
 done
+
+echo "------ Dropping the excluded revisions (excluded_revisions.yaml) ------"
+python3 "$REPO_DIR/scripts/apply_exclusions.py"

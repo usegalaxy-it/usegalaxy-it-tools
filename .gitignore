@@ -1,1 +1,3 @@
 venv/
+uninstall_excluded-*.log
+__pycache__/

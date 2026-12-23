@@ -49,7 +49,7 @@ Tools are matched by `(name, owner)` and the differences are grouped in three ca
 | --- | --- |
 | `y` | apply to all |
 | `n` | skip (default) |
-| `i` | go one by one (`a` = yes to all the rest) |
+| `i` | go one by one (`a` = yes to all the rest; `s` = new tool, never propose it again; `k` = tool only in `files/`, never propose to remove it: both are saved in `excluded_revisions.yaml`) |
 | `l` | list all the tools of the category |
 | `q` | quit |
 

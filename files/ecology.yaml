@@ -132,10 +132,6 @@ tools:
     owner: iuc
     tool_panel_section_label: 'Join, Subtract and Group'
 
-  - name: numeric_clustering
-    owner: bgruening
-    tool_panel_section_label: 'Statistics'
-
   - name: text_processing
     owner: bgruening
     tool_panel_section_label: 'Text Manipulation'
@@ -226,10 +222,6 @@ tools:
     owner: devteam
     tool_panel_section_label: 'Operate on Genomic Intervals'
 
-  - name: dna_filtering
-    owner: devteam
-    tool_panel_section_label: 'Text Manipulation'
-
   - name: column_order_header_sort
     owner: iuc
     tool_panel_section_label: 'Text Manipulation'
@@ -294,10 +286,6 @@ tools:
     owner: devteam
     tool_panel_section_label: 'Statistics'
 
-  - name: mine
-    owner: devteam
-    tool_panel_section_label: 'Statistics'
-
   - name: lda_analysis
     owner: devteam
     tool_panel_section_label: 'Statistics'
@@ -307,10 +295,6 @@ tools:
     tool_panel_section_label: 'Statistics'
 
   - name: count_gff_features
-    owner: devteam
-    tool_panel_section_label: 'Statistics'
-
-  - name: correlation
     owner: devteam
     tool_panel_section_label: 'Statistics'
 
@@ -409,14 +393,6 @@ tools:
   - name: tsne
     owner: iuc
     tool_panel_section_label: 'Graph/Display Data'
-
-  - name: best_regression_subsets
-    owner: devteam
-    tool_panel_section_label: 'Statistics'
-
-  - name: principal_component_analysis
-    owner: devteam
-    tool_panel_section_label: 'Statistics'
 
   - name: kernel_principal_component_analysis
     owner: devteam
@@ -1004,10 +980,6 @@ tools:
     tool_panel_section_label: 'GIS Data Handling'
 
   - name: cmems_download_ic_bc
-    owner: ecology
-    tool_panel_section_label: 'GIS Data Handling'
-
-  - name: ccds_download_era5_af 
     owner: ecology
     tool_panel_section_label: 'GIS Data Handling'
   
