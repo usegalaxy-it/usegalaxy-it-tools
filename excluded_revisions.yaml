@@ -470,7 +470,8 @@ tools:
   owner: bgruening
   revisions:
   - 35da05f22058
-  reason: "Hidden on usegalaxy.eu: diffbind 3.12.0+galaxy0"
+  - f907216064f6
+  reason: "Hidden on usegalaxy.eu: diffbind 3.12.0+galaxy0 (f907216064f6: older changeset of the same version, locked in tools_iuc)"
 - name: natural_product_likeness
   owner: bgruening
   revisions:

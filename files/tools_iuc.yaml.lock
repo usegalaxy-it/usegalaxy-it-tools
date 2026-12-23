@@ -8439,11 +8439,6 @@ tools:
   revisions:
   - 75962a01d8ab
   tool_panel_section_label: Peak Calling
-- name: diffbind
-  owner: bgruening
-  revisions:
-  - f907216064f6
-  tool_panel_section_label: Peak Calling
 - name: ctd_batch
   owner: devteam
   revisions:
