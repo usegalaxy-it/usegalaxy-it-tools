@@ -243,9 +243,14 @@ They are kept out of `files/` at every step of the monthly alignment:
 3. Uninstall it from Galaxy (removing it from `files/` does not uninstall it, see 2.3):
 
 ```bash
-GALAXY_API_KEY=... scripts/uninstall_excluded.py --galaxy https://usegalaxy.it          # dry run
-GALAXY_API_KEY=... scripts/uninstall_excluded.py --galaxy https://usegalaxy.it --apply  # uninstall
+GALAXY_API_KEY=... scripts/uninstall_excluded.py --galaxy https://usegalaxy.it                     # dry run
+GALAXY_API_KEY=... scripts/uninstall_excluded.py --galaxy https://usegalaxy.it --apply --limit 20  # 20 revisions
 ```
+
+The dry run lists, for each revision, the reason of the exclusion and the tools it contains. Every uninstall makes
+Galaxy reload its toolbox, so go in batches with `--limit` and run the same command again to go on: revisions already
+uninstalled are skipped. A failed uninstall is reported and the script goes on; the summary lists the failures and the
+exit code is 1. Everything is also written to `uninstall_excluded-<date>.log`.
 
 To allow a revision again, remove it from `excluded_revisions.yaml`.
 
