@@ -64,10 +64,6 @@ tools:
     owner: bgruening
     tool_panel_section_label: Annotation
 
-  - name: fasta_stats
-    owner: simon-gladman
-    tool_panel_section_label: Annotation
-
   - name: maker
     owner: iuc
     tool_panel_section_label: Annotation

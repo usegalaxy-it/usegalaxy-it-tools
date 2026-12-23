@@ -3551,64 +3551,12 @@ tools:
     owner: iuc
     tool_panel_section_label: Metagenomic Analysis
 
-  - name: humann2_associate
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
   - name: humann2_barplot
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_genefamilies_genus_level
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_join_tables
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_reduce_table
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_regroup_table
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_rename_table
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_renorm_table
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_rna_dna_norm
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_split_stratified_table
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_split_table
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_strain_profiler
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann2_unpack_pathways
     owner: iuc
     tool_panel_section_label: Metagenomic Analysis
 
   - name: combine_metaphlan2_humann2
     owner: bebatut
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann_associate
-    owner: iuc
     tool_panel_section_label: Metagenomic Analysis
 
   - name: humann_barplot
@@ -3635,19 +3583,11 @@ tools:
     owner: iuc
     tool_panel_section_label: Metagenomic Analysis
 
-  - name: humann_rna_dna_norm
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
   - name: humann_split_stratified_table
     owner: iuc
     tool_panel_section_label: Metagenomic Analysis
 
   - name: humann_split_table
-    owner: iuc
-    tool_panel_section_label: Metagenomic Analysis
-
-  - name: humann_strain_profiler
     owner: iuc
     tool_panel_section_label: Metagenomic Analysis
 
@@ -6830,18 +6770,6 @@ tools:
     owner: iuc
     tool_panel_section_label: Single-cell
 
-  - name: episcanpy_build_matrix
-    owner: iuc
-    tool_panel_section_label: Single-cell
-
-  - name: episcanpy_preprocess
-    owner: iuc
-    tool_panel_section_label: Single-cell
-
-  - name: episcanpy_cluster_embed
-    owner: iuc
-    tool_panel_section_label: Single-cell
-
   - name: baredsc_1d
     owner: iuc
     tool_panel_section_label: Single-cell
@@ -7182,10 +7110,6 @@ tools:
 
   - name: artic_minion
     owner: iuc
-    tool_panel_section_label: Variant Calling
-
-  - name: bamleftalign
-    owner: devteam
     tool_panel_section_label: Variant Calling
 
   - name: basil

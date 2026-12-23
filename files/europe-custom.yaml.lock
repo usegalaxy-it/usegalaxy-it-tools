@@ -269,11 +269,6 @@ tools:
   - 960d5d114184
   - ff3901618482
   tool_panel_section_label: Text Manipulation
-- name: sed_wrapper
-  owner: bjoern-gruening
-  revisions:
-  - 12ac67b5c81d
-  tool_panel_section_label: Text Manipulation
 - name: unique
   owner: bgruening
   revisions:
@@ -344,7 +339,6 @@ tools:
   owner: bgruening
   revisions:
   - bf5121c5c2be
-  - f7ebd1b4783b
   tool_panel_section_label: Convert Formats
 - name: bigwig_to_bedgraph
   owner: bgruening
@@ -1058,11 +1052,6 @@ tools:
   - 63ebe9726219
   - 6bf6e2c537c0
   tool_panel_section_label: Assembly
-- name: spades
-  owner: lionelguy
-  revisions:
-  - 21734680d921
-  tool_panel_section_label: Assembly
 - name: rnaspades
   owner: iuc
   revisions:
@@ -1128,16 +1117,6 @@ tools:
   owner: devteam
   revisions:
   - a3825c73805c
-  tool_panel_section_label: Mapping
-- name: bwa_mem
-  owner: crs4
-  revisions:
-  - ebb02ba5987c
-  tool_panel_section_label: Mapping
-- name: bwa_wrappers
-  owner: devteam
-  revisions:
-  - b4427dbb6ced
   tool_panel_section_label: Mapping
 - name: megablast_xml_parser
   owner: devteam
@@ -1550,7 +1529,6 @@ tools:
 - name: hmmer3
   owner: iuc
   revisions:
-  - 54b6b4d0613a
   - b5066aa77fea
   tool_panel_section_label: Annotation
 - name: find_subsequences
@@ -1662,7 +1640,6 @@ tools:
   owner: bgruening
   revisions:
   - 50871000e977
-  - f6eb53a200df
   tool_panel_section_label: ChemicalToolBox
 - name: autodock_vina
   owner: bgruening
@@ -1701,19 +1678,16 @@ tools:
   owner: bgruening
   revisions:
   - 425469deb136
-  - 52e5c0f2907f
   tool_panel_section_label: ChemicalToolBox
 - name: opsin
   owner: bgruening
   revisions:
   - ca4f5d0b687b
-  - cda22c799d0a
   tool_panel_section_label: ChemicalToolBox
 - name: natural_product_likeness
   owner: bgruening
   revisions:
   - 6052dd3fa475
-  - b2cad51889ea
   tool_panel_section_label: ChemicalToolBox
 - name: chemfp
   owner: bgruening
@@ -1726,11 +1700,6 @@ tools:
   revisions:
   - 125da3a296ca
   - b52872a1755a
-  tool_panel_section_label: ChemicalToolBox
-- name: rdkit
-  owner: bgruening
-  revisions:
-  - 6bb56f3a8de0
   tool_panel_section_label: ChemicalToolBox
 - name: osra
   owner: bgruening
@@ -1755,7 +1724,6 @@ tools:
 - name: diffbind
   owner: bgruening
   revisions:
-  - 35da05f22058
   - 69138bfd8644
   tool_panel_section_label: Peak Calling
 - name: picard
@@ -1856,11 +1824,6 @@ tools:
   revisions:
   - 6be51647d31a
   - cfc86c3fc5c8
-  tool_panel_section_label: Variant Calling
-- name: bamleftalign
-  owner: devteam
-  revisions:
-  - e65540a91b87
   tool_panel_section_label: Variant Calling
 - name: vcfcheck
   owner: devteam
@@ -2026,7 +1989,6 @@ tools:
   owner: iuc
   revisions:
   - bdd0cb7fbedf
-  - e5e78d1e09a6
   tool_panel_section_label: Variant Calling
 - name: vcftools_compare
   owner: devteam
@@ -2166,7 +2128,6 @@ tools:
   owner: devteam
   revisions:
   - 96c9315b0e29
-  - e2c1b62e1db1
   tool_panel_section_label: SAM/BAM
 - name: ngsutils_bam_filter
   owner: iuc
@@ -2302,7 +2263,6 @@ tools:
   revisions:
   - 2adedc87b4b8
   - ad751c5f07ee
-  - c70d79e0eed7
   - df57188562f0
   tool_panel_section_label: Gemini
 - name: gemini_gene_wise
@@ -2310,7 +2270,6 @@ tools:
   revisions:
   - 452104bdc655
   - 77284ac1dcee
-  - a26f0a30df65
   - dd898eba615a
   tool_panel_section_label: Gemini
 - name: gemini_stats
@@ -2319,13 +2278,10 @@ tools:
   - 56d27b51656b
   - 5c9efee9cb1e
   - 7a3ea5b60cdf
-  - cdd90678004a
   tool_panel_section_label: Gemini
 - name: gemini_mendel_errors
   owner: iuc
   revisions:
-  - 009a8d614a83
-  - 00c2734b3bea
   - 61343646155c
   tool_panel_section_label: Gemini
 - name: gemini_amend
@@ -2347,23 +2303,18 @@ tools:
 - name: gemini_dump
   owner: iuc
   revisions:
-  - 40f85b45e472
-  - 96a2d270bf0f
   - c3da7c5f2141
   tool_panel_section_label: Gemini
 - name: gemini_region
   owner: iuc
   revisions:
-  - 0239bb5482c1
   - 33efe43c1dbb
-  - 601b70d10d92
   tool_panel_section_label: Gemini
 - name: gemini_actionable_mutations
   owner: iuc
   revisions:
   - 142d95ab942e
   - 3f9467fdd1b5
-  - 712aa8283200
   - c2bd9670af64
   tool_panel_section_label: Gemini
 - name: gemini_lof_sieve
@@ -2372,7 +2323,6 @@ tools:
   - 022a2d6f22f5
   - 2969a1f43b7d
   - 84ede9f5fddb
-  - 93a391b4602c
   tool_panel_section_label: Gemini
 - name: gemini_query
   owner: iuc
@@ -2387,7 +2337,6 @@ tools:
   revisions:
   - 1ad8a89c934c
   - 8151a5a0e4f6
-  - b35fd707c586
   - dc09f8b919a4
   tool_panel_section_label: Gemini
 - name: gemini_load
@@ -2397,12 +2346,6 @@ tools:
   - b2c25142267e
   - cca3391dc8b4
   - fa3f688c2e33
-  tool_panel_section_label: Gemini
-- name: gemini_de_novo
-  owner: iuc
-  revisions:
-  - 8850488002dc
-  - 9db3e299b1c8
   tool_panel_section_label: Gemini
 - name: gemini_annotate
   owner: iuc
@@ -2415,8 +2358,6 @@ tools:
 - name: gemini_recessive_and_dominant
   owner: iuc
   revisions:
-  - 05124dc72dba
-  - 86f3aac4418d
   - a78bfd5264b1
   tool_panel_section_label: Gemini
 - name: gemini_roh
@@ -2424,13 +2365,11 @@ tools:
   revisions:
   - 345d41f3f574
   - 89d30b65356f
-  - ce54eb6fd5f9
   - d509e44a3fe0
   tool_panel_section_label: Gemini
 - name: gemini_set_somatic
   owner: iuc
   revisions:
-  - 7b031989ea12
   - 96222aa3e86e
   - 98c8a4b63976
   - e4e2128460e3
@@ -2438,23 +2377,15 @@ tools:
 - name: gemini_qc
   owner: iuc
   revisions:
-  - 246ad1a7ff20
   - 86e46972e183
   - ae60026eac0c
   - e107b378f75d
-  tool_panel_section_label: Gemini
-- name: gemini_comp_hets
-  owner: iuc
-  revisions:
-  - 6192f3a2f96f
-  - 62647e2637f6
   tool_panel_section_label: Gemini
 - name: gemini_interactions
   owner: iuc
   revisions:
   - 2550239feed5
   - 48021eee7e33
-  - a6d326ffbb72
   - fc09b92de85f
   tool_panel_section_label: Gemini
 - name: genome_diversity
@@ -2560,9 +2491,7 @@ tools:
 - name: concatenate_multiple_datasets
   owner: artbio
   revisions:
-  - 55cf9d9defd1
   - 5b1b635232ed
-  - 5b2cc63d7a21
   tool_panel_section_label: Text Manipulation
 - name: gsc_scran_normalize
   owner: artbio

@@ -954,7 +954,6 @@ tools:
 - name: hmmer3
   owner: iuc
   revisions:
-  - 54b6b4d0613a
   - b5066aa77fea
   tool_panel_section_label: Annotation
 - name: hmmer_alimask
@@ -3489,7 +3488,6 @@ tools:
   revisions:
   - 142d95ab942e
   - 3f9467fdd1b5
-  - 712aa8283200
   - c2bd9670af64
   tool_panel_section_label: Gemini
 - name: gemini_amend
@@ -3513,7 +3511,6 @@ tools:
   revisions:
   - 2adedc87b4b8
   - ad751c5f07ee
-  - c70d79e0eed7
   - df57188562f0
   tool_panel_section_label: Gemini
 - name: gemini_db_info
@@ -3529,7 +3526,6 @@ tools:
   revisions:
   - 1ad8a89c934c
   - 8151a5a0e4f6
-  - b35fd707c586
   - dc09f8b919a4
   tool_panel_section_label: Gemini
 - name: gemini_gene_wise
@@ -3537,7 +3533,6 @@ tools:
   revisions:
   - 452104bdc655
   - 77284ac1dcee
-  - a26f0a30df65
   - dd898eba615a
   tool_panel_section_label: Gemini
 - name: gemini_inheritance
@@ -3552,7 +3547,6 @@ tools:
   revisions:
   - 2550239feed5
   - 48021eee7e33
-  - a6d326ffbb72
   - fc09b92de85f
   tool_panel_section_label: Gemini
 - name: gemini_load
@@ -3569,7 +3563,6 @@ tools:
   - 022a2d6f22f5
   - 2969a1f43b7d
   - 84ede9f5fddb
-  - 93a391b4602c
   tool_panel_section_label: Gemini
 - name: gemini_pathways
   owner: iuc
@@ -3582,7 +3575,6 @@ tools:
 - name: gemini_qc
   owner: iuc
   revisions:
-  - 246ad1a7ff20
   - 86e46972e183
   - ae60026eac0c
   - e107b378f75d
@@ -3600,13 +3592,11 @@ tools:
   revisions:
   - 345d41f3f574
   - 89d30b65356f
-  - ce54eb6fd5f9
   - d509e44a3fe0
   tool_panel_section_label: Gemini
 - name: gemini_set_somatic
   owner: iuc
   revisions:
-  - 7b031989ea12
   - 96222aa3e86e
   - 98c8a4b63976
   - e4e2128460e3
@@ -3617,7 +3607,6 @@ tools:
   - 56d27b51656b
   - 5c9efee9cb1e
   - 7a3ea5b60cdf
-  - cdd90678004a
   tool_panel_section_label: Gemini
 - name: gemini_windower
   owner: iuc
@@ -5607,95 +5596,16 @@ tools:
   - bb13650e8115
   - cda49fede0c2
   tool_panel_section_label: Metagenomic Analysis
-- name: humann2_associate
-  owner: iuc
-  revisions:
-  - 845c14a229d9
-  - e0c79dd40625
-  tool_panel_section_label: Metagenomic Analysis
 - name: humann2_barplot
   owner: iuc
   revisions:
   - 09c1bbec1032
   - fc30f1dec9b9
   tool_panel_section_label: Metagenomic Analysis
-- name: humann2_genefamilies_genus_level
-  owner: iuc
-  revisions:
-  - 654548ae1357
-  - 6d364c65c946
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_join_tables
-  owner: iuc
-  revisions:
-  - 12103efd0e34
-  - d05ac93eabf3
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_reduce_table
-  owner: iuc
-  revisions:
-  - 1c802bbbed99
-  - e0b670a43758
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_regroup_table
-  owner: iuc
-  revisions:
-  - 6aad8ca3918b
-  - e66ab198ec15
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_rename_table
-  owner: iuc
-  revisions:
-  - 1e64b34515d9
-  - 639640ad2450
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_renorm_table
-  owner: iuc
-  revisions:
-  - c6676a890f50
-  - d77397f09da1
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_rna_dna_norm
-  owner: iuc
-  revisions:
-  - ac0528dec32b
-  - de70d23958de
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_split_stratified_table
-  owner: iuc
-  revisions:
-  - 93adca140c9a
-  - d4d2e6e286a4
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_split_table
-  owner: iuc
-  revisions:
-  - 7e3fdbe9b6a2
-  - 8b6486103663
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_strain_profiler
-  owner: iuc
-  revisions:
-  - 50f98eb4854d
-  - df0f0e817dca
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann2_unpack_pathways
-  owner: iuc
-  revisions:
-  - 7f208f1eb64f
-  - cad93abecac9
-  tool_panel_section_label: Metagenomic Analysis
 - name: combine_metaphlan2_humann2
   owner: bebatut
   revisions:
   - 662a334004b4
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann_associate
-  owner: iuc
-  revisions:
-  - 1dbfcd56a5d3
-  - 593e19128c58
-  - fbc22270a6ff
   tool_panel_section_label: Metagenomic Analysis
 - name: humann_barplot
   owner: iuc
@@ -5739,13 +5649,6 @@ tools:
   - 2bdd84912a2b
   - a293a742194f
   tool_panel_section_label: Metagenomic Analysis
-- name: humann_rna_dna_norm
-  owner: iuc
-  revisions:
-  - 36b8a9ed5ecb
-  - 6795edeb923a
-  - dcc4123cd3e1
-  tool_panel_section_label: Metagenomic Analysis
 - name: humann_split_stratified_table
   owner: iuc
   revisions:
@@ -5759,13 +5662,6 @@ tools:
   - 81c5dd1c777f
   - b31ed52f36f4
   - e9d12c223a80
-  tool_panel_section_label: Metagenomic Analysis
-- name: humann_strain_profiler
-  owner: iuc
-  revisions:
-  - 3f6b689894ac
-  - 4704c16a2931
-  - e1f89068ee3a
   tool_panel_section_label: Metagenomic Analysis
 - name: humann_unpack_pathways
   owner: iuc
@@ -8546,7 +8442,6 @@ tools:
 - name: diffbind
   owner: bgruening
   revisions:
-  - 35da05f22058
   - f907216064f6
   tool_panel_section_label: Peak Calling
 - name: ctd_batch
@@ -10684,24 +10579,6 @@ tools:
   - 069a5b48eae0
   - 10f1917ee20d
   tool_panel_section_label: Single-cell
-- name: episcanpy_build_matrix
-  owner: iuc
-  revisions:
-  - 1bf008d6d54e
-  - 31a21ba2c5ea
-  tool_panel_section_label: Single-cell
-- name: episcanpy_preprocess
-  owner: iuc
-  revisions:
-  - 4f1baeda3aca
-  - 8ba672d0d8aa
-  tool_panel_section_label: Single-cell
-- name: episcanpy_cluster_embed
-  owner: iuc
-  revisions:
-  - 4e214c0acd59
-  - 7340d619d7f8
-  tool_panel_section_label: Single-cell
 - name: baredsc_1d
   owner: iuc
   revisions:
@@ -11211,11 +11088,6 @@ tools:
   - 93cfe7df7f8a
   - c218cc6bf765
   tool_panel_section_label: Variant Calling
-- name: bamleftalign
-  owner: devteam
-  revisions:
-  - e65540a91b87
-  tool_panel_section_label: Variant Calling
 - name: basil
   owner: iuc
   revisions:
@@ -11234,7 +11106,6 @@ tools:
   owner: iuc
   revisions:
   - bdd0cb7fbedf
-  - e5e78d1e09a6
   tool_panel_section_label: Variant Calling
 - name: bcftools_annotate
   owner: iuc

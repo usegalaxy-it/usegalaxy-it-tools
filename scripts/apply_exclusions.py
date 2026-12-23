@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Drop the tool revisions listed in excluded_revisions.yaml (repository root) from files/.
 
-usegalaxy.eu still lists some repositories that cannot run on usegalaxy.it (the Conda
-environment cannot be built and there is no container). Without this step the monthly
-alignment would put them back: import_from_eu.py re-adds the yaml entries, and
+usegalaxy.eu still lists some revisions that usegalaxy.it does not install: those that
+cannot run (the Conda environment cannot be built and there is no container) and those
+hidden on usegalaxy.eu. Without this step the monthly alignment would put them back: import_from_eu.py re-adds the yaml entries, and
 fix-lockfile.py / update-tool.py re-add their revisions to the lockfiles.
 
 For every *.yaml.lock / *.yml.lock of files/:

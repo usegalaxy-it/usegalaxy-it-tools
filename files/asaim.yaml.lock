@@ -103,7 +103,6 @@ tools:
 - name: hmmer3
   owner: iuc
   revisions:
-  - 54b6b4d0613a
   - b5066aa77fea
   tool_panel_section_label: Annotation
 - name: vsearch
@@ -172,16 +171,9 @@ tools:
   - cad28d7b49d2
   - fd2cf7c9d3ec
   tool_panel_section_label: Metagenomic Analysis
-- name: compare_humann2_output
-  owner: bebatut
-  revisions:
-  - 844fcd42ec7c
-  - c1aca37cb1fc
-  tool_panel_section_label: Metagenomic Analysis
 - name: combine_metaphlan2_humann2
   owner: bebatut
   revisions:
-  - 31394a0c0242
   - 662a334004b4
   tool_panel_section_label: Metagenomic Analysis
 - name: export2graphlan

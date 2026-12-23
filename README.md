@@ -218,9 +218,16 @@ python3 trim-revisions/trim_revisions.py files/asaim.yaml.lock \
 
 ## 3. Excluded revisions
 
-Some repositories listed by usegalaxy.eu cannot run on usegalaxy.it: the Conda environment cannot be built and there
-is no container for them. `excluded_revisions.yaml` lists their revisions, with the reason. They are kept out of
-`files/` at every step of the monthly alignment:
+Some revisions listed by usegalaxy.eu must not be installed on usegalaxy.it. `excluded_revisions.yaml` lists them, with
+the reason:
+
+- **cannot run**: the Conda environment cannot be built and there is no container for them;
+- **hidden on usegalaxy.eu** (decided 23/12/2026): usegalaxy.eu installs them but hides them, so usegalaxy.it does not
+  install them at all. Exceptions, kept installed and hidden with a toolbox filter
+  (`inventories/prod/hidden_tools.yml` in infrastructure-playbook): revisions with a tool used by IWC workflows, and
+  revisions that also contain tools usegalaxy.eu shows (a revision cannot be uninstalled in part).
+
+They are kept out of `files/` at every step of the monthly alignment:
 
 - `scripts/import_from_eu.py` does not propose to add a repository whose revisions in the EU lockfile are all
   excluded (it prints them as `excluded ..., not proposed`). A newer revision, not in the list, is proposed as usual.
@@ -241,4 +248,8 @@ GALAXY_API_KEY=... scripts/uninstall_excluded.py --galaxy https://usegalaxy.it -
 ```
 
 To allow a revision again, remove it from `excluded_revisions.yaml`.
+
+Only the listed revisions are excluded: if usegalaxy.eu later adds a newer revision of a repository it still hides,
+`import_from_eu.py` proposes it like any other new revision. Check the EU hidden list before accepting it, and add it
+here if it is hidden too.
 

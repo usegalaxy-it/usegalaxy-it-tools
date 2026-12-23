@@ -93,11 +93,6 @@ tools:
   - aada0deea587
   - f1e653756174
   tool_panel_section_label: Annotation
-- name: fasta_stats
-  owner: simon-gladman
-  revisions:
-  - 20ca2574216a
-  tool_panel_section_label: Annotation
 - name: maker
   owner: iuc
   revisions:
@@ -213,7 +208,6 @@ tools:
   revisions:
   - 555971edd46e
   - bebb4f9eba4f
-  - cb5691381acb
   tool_panel_section_label: Variant Calling
 - name: braker3
   owner: genouest
