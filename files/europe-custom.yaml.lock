@@ -1526,11 +1526,6 @@ tools:
   - 42b38f6d9f68
   - 92390a2cbb12
   tool_panel_section_label: Annotation
-- name: hmmer3
-  owner: iuc
-  revisions:
-  - b5066aa77fea
-  tool_panel_section_label: Annotation
 - name: find_subsequences
   owner: bgruening
   revisions:
@@ -2274,11 +2269,6 @@ tools:
   - 5c9efee9cb1e
   - 7a3ea5b60cdf
   tool_panel_section_label: Gemini
-- name: gemini_mendel_errors
-  owner: iuc
-  revisions:
-  - 61343646155c
-  tool_panel_section_label: Gemini
 - name: gemini_amend
   owner: iuc
   revisions:
@@ -2294,16 +2284,6 @@ tools:
   - 7762ce1bca87
   - 9199331c3421
   - f81c35b76194
-  tool_panel_section_label: Gemini
-- name: gemini_dump
-  owner: iuc
-  revisions:
-  - c3da7c5f2141
-  tool_panel_section_label: Gemini
-- name: gemini_region
-  owner: iuc
-  revisions:
-  - 33efe43c1dbb
   tool_panel_section_label: Gemini
 - name: gemini_actionable_mutations
   owner: iuc
@@ -2349,11 +2329,6 @@ tools:
   - 0c8f7322f8fc
   - 8ed06371fe08
   - f2f3bc622a16
-  tool_panel_section_label: Gemini
-- name: gemini_recessive_and_dominant
-  owner: iuc
-  revisions:
-  - a78bfd5264b1
   tool_panel_section_label: Gemini
 - name: gemini_roh
   owner: iuc

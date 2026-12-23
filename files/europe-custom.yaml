@@ -818,9 +818,6 @@ tools:
   - name: transtermhp
     owner: iuc
     tool_panel_section_label: Annotation
-  - name: hmmer3
-    owner: iuc
-    tool_panel_section_label: Annotation
   - name: find_subsequences
     owner: bgruening
     tool_panel_section_label: Annotation
@@ -1199,19 +1196,10 @@ tools:
   - name: gemini_stats
     owner: iuc
     tool_panel_section_label: Gemini
-  - name: gemini_mendel_errors
-    owner: iuc
-    tool_panel_section_label: Gemini
   - name: gemini_amend
     owner: iuc
     tool_panel_section_label: Gemini
   - name: gemini_pathways
-    owner: iuc
-    tool_panel_section_label: Gemini
-  - name: gemini_dump
-    owner: iuc
-    tool_panel_section_label: Gemini
-  - name: gemini_region
     owner: iuc
     tool_panel_section_label: Gemini
   - name: gemini_actionable_mutations
@@ -1230,9 +1218,6 @@ tools:
     owner: iuc
     tool_panel_section_label: Gemini
   - name: gemini_annotate
-    owner: iuc
-    tool_panel_section_label: Gemini
-  - name: gemini_recessive_and_dominant
     owner: iuc
     tool_panel_section_label: Gemini
   - name: gemini_roh

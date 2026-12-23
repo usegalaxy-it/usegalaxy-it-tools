@@ -65,11 +65,6 @@ tools:
     tool_panel_section_label: 'Mapping'
 
     # alignment
-  - name: 'hmmer3'
-    owner: 'iuc'
-    tool_panel_section_label: 'Annotation'
-
-    # metagenomics_manipulation
   - name: 'vsearch'
     owner: 'iuc'
     tool_panel_section_label: 'Metagenomic Analysis'
