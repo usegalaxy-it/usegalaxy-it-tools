@@ -195,16 +195,9 @@ scripts/lint_all.sh
 git diff files/
 ```
 
-`sync_all.sh` and `lint_all.sh` work on **all** the files in `files/`. `sync_all.sh` queries the Toolshed and can add
-newer revisions: the lists can grow again after every sync. When that happens, trim the lockfile again. The script
-reads the whole input before writing the output, so the same file can be used as input and output:
-
-```bash
-python3 trim-revisions/trim_revisions.py files/asaim.yaml.lock \
-    --output files/asaim.yaml.lock \
-    --keep 3 \
-    --report trim-revisions/reports/trim_report.asaim.tsv
-```
+`sync_all.sh` and `lint_all.sh` work on **all** the files in `files/`. `sync_all.sh` queries the Toolshed and adds the
+newer revisions to the lockfiles. These lockfiles are not trimmed again: the trim is done only on the lockfile of a new
+file, so that its first installation does not install every old revision.
 
 ### 2.3 Things to know
 
